@@ -1,0 +1,461 @@
+[gd_scene format=3 uid="uid://wdpxbep6pylh"]
+
+[ext_resource type="FontFile" uid="uid://c617ve04bw1g3" path="res://Resources/Fonts/Asimovian-Regular.ttf" id="1_0fumx"]
+[ext_resource type="Script" uid="uid://qi6r1cogyyu0" path="res://Scripts/Tablet/tablet.gd" id="1_w7lx8"]
+[ext_resource type="LabelSettings" uid="uid://dauuremv68d3p" path="res://Resources/LabelSettings/tablet-bold.tres" id="2_rqyng"]
+[ext_resource type="LabelSettings" uid="uid://crc1hunwyuoty" path="res://Resources/LabelSettings/tablet-regular.tres" id="3_w7lx8"]
+[ext_resource type="StyleBox" uid="uid://c0rkh8lsubh7n" path="res://Resources/Buttons/tablet_nav_normal.tres" id="5_bbx7u"]
+[ext_resource type="StyleBox" uid="uid://b8d75xguic1qc" path="res://Resources/Buttons/tablet_nav_hoverpressed.tres" id="6_qcl6w"]
+[ext_resource type="FontFile" uid="uid://blmyx8g3pf2t0" path="res://Resources/Fonts/EncodeSansExpanded-Bold.ttf" id="6_r66gv"]
+[ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="8_60m5r"]
+[ext_resource type="StyleBox" uid="uid://bxq7g8xvr77g1" path="res://Resources/Buttons/tablet_button_normal.tres" id="8_wyjww"]
+[ext_resource type="StyleBox" uid="uid://p8tjlsclv0s5" path="res://Resources/Buttons/tablet_button_hoverpressed.tres" id="9_vmdci"]
+[ext_resource type="StyleBox" uid="uid://cmk02l1r30nht" path="res://Resources/Buttons/tablet_button_disabled.tres" id="10_bbx7u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlnwo"]
+content_margin_left = 50.0
+content_margin_top = 20.0
+content_margin_right = 50.0
+bg_color = Color(0.13277659, 0.16012067, 0.17262352, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhtd1"]
+bg_color = Color(0.9109055, 0.932389, 0.9243277, 1)
+shadow_color = Color(0.29089984, 0.9876632, 0.8734372, 0.3019608)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gwqh"]
+content_margin_top = 40.0
+bg_color = Color(0.8367554, 0.89737916, 0.88285065, 1)
+border_width_right = 2
+border_color = Color(0.36303422, 0.46211058, 0.45059514, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_r66gv"]
+line_spacing = 0.0
+font = ExtResource("1_0fumx")
+font_size = 40
+font_color = Color(0.11764706, 0.46666667, 0.5294118, 1)
+shadow_size = 5
+shadow_color = Color(0.49019608, 0.972549, 0.9647059, 0.4509804)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xlnwo"]
+line_spacing = 0.0
+font = ExtResource("1_0fumx")
+font_size = 20
+font_color = Color(0.11655726, 0.46659857, 0.5295702, 1)
+shadow_size = 5
+shadow_color = Color(0.49019608, 0.972549, 0.9647059, 0.4509804)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c8rn7"]
+content_margin_top = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_05a7o"]
+content_margin_top = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xlnwo"]
+content_margin_left = 10.0
+content_margin_top = 20.0
+content_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8ugo"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_bottom = 3
+border_color = Color(0.5137255, 0.6, 0.73333335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbjku"]
+content_margin_left = 10.0
+content_margin_top = 40.0
+content_margin_right = 10.0
+content_margin_bottom = 20.0
+bg_color = Color(0.8352941, 0.8980392, 0.88235295, 1)
+border_width_left = 2
+border_color = Color(0.36078432, 0.4627451, 0.4509804, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wyjww"]
+font = ExtResource("6_r66gv")
+font_size = 20
+font_color = Color(0.22332492, 0.32827237, 0.5961676, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ojnov"]
+bg_color = Color(0.9098039, 0.93333334, 0.9254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36078432, 0.4627451, 0.4509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w7lx8"]
+bg_color = Color(0.23997784, 0.7058369, 0.46953356, 1)
+expand_margin_left = 15.0
+expand_margin_right = 15.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_f8ugo"]
+font = ExtResource("6_r66gv")
+font_color = Color(0.9098039, 0.93333334, 0.9254902, 1)
+
+[node name="Tablet" type="PanelContainer" unique_id=223197024]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -600.0
+offset_right = 500.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xlnwo")
+script = ExtResource("1_w7lx8")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1822380339]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vhtd1")
+
+[node name="Control" type="Control" parent="Panel" unique_id=1893305364]
+clip_contents = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/Control" unique_id=1359927425]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftSidebar" type="PanelContainer" parent="Panel/Control/HBoxContainer" unique_id=730164795]
+custom_minimum_size = Vector2(175, 0)
+custom_maximum_size = Vector2(175, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0gwqh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Control/HBoxContainer/LeftSidebar" unique_id=332763545]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer" unique_id=1625938447]
+layout_mode = 2
+text = "Oscenia"
+label_settings = SubResource("LabelSettings_r66gv")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer" unique_id=991496483]
+layout_mode = 2
+text = "Resto & Lounge"
+label_settings = SubResource("LabelSettings_xlnwo")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MenuNav" type="VBoxContainer" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer" unique_id=325234678]
+layout_mode = 2
+
+[node name="DrinksLabel" type="Label" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=1651778640]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c8rn7")
+text = "Drinks"
+label_settings = ExtResource("2_rqyng")
+horizontal_alignment = 1
+
+[node name="NavOption1" type="Button" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=1203407967]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("5_bbx7u")
+theme_override_styles/pressed = ExtResource("6_qcl6w")
+theme_override_styles/hover = ExtResource("6_qcl6w")
+theme_override_styles/hover_pressed = ExtResource("6_qcl6w")
+text = "Alcoholic"
+
+[node name="NavOption2" type="Button" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=1420131225]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("5_bbx7u")
+theme_override_styles/pressed = ExtResource("6_qcl6w")
+theme_override_styles/hover = ExtResource("6_qcl6w")
+theme_override_styles/hover_pressed = ExtResource("6_qcl6w")
+text = "Cocktails"
+
+[node name="NavOption3" type="Button" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=1460136626]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("5_bbx7u")
+theme_override_styles/pressed = ExtResource("6_qcl6w")
+theme_override_styles/hover = ExtResource("6_qcl6w")
+theme_override_styles/hover_pressed = ExtResource("6_qcl6w")
+text = "Nonalcoholic"
+
+[node name="NavOption4" type="Button" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=907735170]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("5_bbx7u")
+theme_override_styles/pressed = ExtResource("6_qcl6w")
+theme_override_styles/hover = ExtResource("6_qcl6w")
+theme_override_styles/hover_pressed = ExtResource("6_qcl6w")
+text = "Mocktails"
+
+[node name="FoodLabel" type="Label" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=1583255063]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_05a7o")
+text = "Food"
+label_settings = ExtResource("2_rqyng")
+horizontal_alignment = 1
+
+[node name="NavOption5" type="Button" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=1323350160]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("5_bbx7u")
+theme_override_styles/pressed = ExtResource("6_qcl6w")
+theme_override_styles/hover = ExtResource("6_qcl6w")
+theme_override_styles/hover_pressed = ExtResource("6_qcl6w")
+text = "Snacks"
+
+[node name="NavOption6" type="Button" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=358795489]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("5_bbx7u")
+theme_override_styles/pressed = ExtResource("6_qcl6w")
+theme_override_styles/hover = ExtResource("6_qcl6w")
+theme_override_styles/hover_pressed = ExtResource("6_qcl6w")
+text = "Dessert"
+
+[node name="NavOption7" type="Button" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=554640528]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_focus_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("5_bbx7u")
+theme_override_styles/pressed = ExtResource("6_qcl6w")
+theme_override_styles/hover = ExtResource("6_qcl6w")
+theme_override_styles/hover_pressed = ExtResource("6_qcl6w")
+text = "Meals"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/Control/HBoxContainer" unique_id=1688447086]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xlnwo")
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer" unique_id=455231130]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="MenuSection" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=885544203]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection" unique_id=2024178634]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f8ugo")
+text = "Alcoholic"
+label_settings = ExtResource("2_rqyng")
+
+[node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection" unique_id=1528892656]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="MenuSection2" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1677489883]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection2" unique_id=1119348422]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f8ugo")
+text = "Cocktails"
+label_settings = ExtResource("2_rqyng")
+
+[node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection2" unique_id=653130128]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="MenuSection3" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1755982885]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection3" unique_id=1694262550]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f8ugo")
+text = "Nonalcoholic"
+label_settings = ExtResource("2_rqyng")
+
+[node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection3" unique_id=150505940]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="MenuSection4" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=298042074]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection4" unique_id=1205378454]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f8ugo")
+text = "Mocktails"
+label_settings = ExtResource("2_rqyng")
+
+[node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection4" unique_id=214932080]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="MenuSection5" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1744540252]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection5" unique_id=1035812569]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f8ugo")
+text = "Snacks"
+label_settings = ExtResource("2_rqyng")
+
+[node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection5" unique_id=1235625508]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="MenuSection6" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1812175947]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection6" unique_id=1673528923]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f8ugo")
+text = "Dessert"
+label_settings = ExtResource("2_rqyng")
+
+[node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection6" unique_id=1891446431]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="MenuSection7" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=344925503]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection7" unique_id=509569476]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_f8ugo")
+text = "Meals"
+label_settings = ExtResource("2_rqyng")
+
+[node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection7" unique_id=272592879]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+
+[node name="RightSidebar" type="PanelContainer" parent="Panel/Control/HBoxContainer" unique_id=592222963]
+custom_minimum_size = Vector2(175, 0)
+custom_maximum_size = Vector2(175, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sbjku")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Control/HBoxContainer/RightSidebar" unique_id=1542763169]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer" unique_id=1729114956]
+layout_mode = 2
+text = "Order"
+label_settings = SubResource("LabelSettings_wyjww")
+horizontal_alignment = 1
+
+[node name="TableNumber" type="HBoxContainer" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer" unique_id=2081842111]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/TableNumber" unique_id=860674603]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Table Num."
+label_settings = ExtResource("3_w7lx8")
+
+[node name="LineEdit" type="LineEdit" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/TableNumber" unique_id=200711710]
+custom_minimum_size = Vector2(35, 0)
+custom_maximum_size = Vector2(35, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_uneditable_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_selected_color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+theme_override_colors/font_placeholder_color = Color(0.61506104, 0.6725831, 0.794902, 1)
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ojnov")
+placeholder_text = "00"
+alignment = 1
+max_length = 2
+
+[node name="ColorRect" type="ColorRect" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer" unique_id=65745598]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0.5137255, 0.6, 0.73333335, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer" unique_id=1724034980]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="OrderedItems" type="VBoxContainer" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/ScrollContainer" unique_id=1591211968]
+layout_mode = 2
+
+[node name="ColorRect2" type="ColorRect" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer" unique_id=100313872]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0.5137255, 0.6, 0.73333335, 1)
+
+[node name="Button" type="Button" parent="Panel/Control/HBoxContainer/RightSidebar/VBoxContainer" unique_id=862627376]
+custom_minimum_size = Vector2(0, 30)
+custom_maximum_size = Vector2(-1, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_60m5r")
+theme_override_styles/normal = ExtResource("8_wyjww")
+theme_override_styles/pressed = ExtResource("9_vmdci")
+theme_override_styles/hover = ExtResource("9_vmdci")
+theme_override_styles/hover_pressed = ExtResource("9_vmdci")
+theme_override_styles/disabled = ExtResource("10_bbx7u")
+text = "Send to Kitchen"
+
+[node name="WarningPopup" type="Label" parent="Panel/Control" unique_id=1537405530]
+layout_mode = 0
+offset_left = -450.0
+offset_top = 10.0
+offset_right = -71.0
+offset_bottom = 31.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_w7lx8")
+text = "Warning: Table number must not be empty!"
+label_settings = SubResource("LabelSettings_f8ugo")

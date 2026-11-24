@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://dauuremv68d3p"]
+
+[ext_resource type="FontFile" uid="uid://blmyx8g3pf2t0" path="res://Resources/Fonts/EncodeSansExpanded-Bold.ttf" id="1_30ttb"]
+
+[resource]
+font = ExtResource("1_30ttb")
+font_color = Color(0.22332492, 0.32827237, 0.5961676, 1)

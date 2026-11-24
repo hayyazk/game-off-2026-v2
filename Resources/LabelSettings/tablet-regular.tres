@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://crc1hunwyuoty"]
+
+[ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="1_ibkvm"]
+
+[resource]
+line_spacing = 0.0
+font = ExtResource("1_ibkvm")
+font_color = Color(0.22332492, 0.32827237, 0.5961676, 1)
