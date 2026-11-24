@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://vgrwmsejp5sf"]
+
+[ext_resource type="LabelSettings" uid="uid://b2ce87a6fx4ao" path="res://Resources/LabelSettings/customer_dialogue.tres" id="1_28ikt"]
+[ext_resource type="Script" uid="uid://dsody6cs8ckf7" path="res://Scripts/Dialogue/customer_box.gd" id="2_07xoc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10y0y"]
+content_margin_left = 5.0
+content_margin_top = 15.0
+content_margin_right = 5.0
+content_margin_bottom = 15.0
+bg_color = Color(0.78770685, 0.9724036, 0.94046104, 1)
+
+[node name="CustomerBox" type="Label" unique_id=104556867]
+custom_minimum_size = Vector2(200, 100)
+custom_maximum_size = Vector2(200, 300)
+offset_left = 250.0
+offset_top = 140.0
+offset_right = 450.0
+offset_bottom = 269.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_10y0y")
+text = "Lorem ipsum dolor sit amet"
+label_settings = ExtResource("1_28ikt")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("2_07xoc")

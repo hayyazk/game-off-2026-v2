@@ -49,9 +49,11 @@ shadow_color = Color(0.49019608, 0.972549, 0.9647059, 0.4509804)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c8rn7"]
 content_margin_top = 20.0
+content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_05a7o"]
 content_margin_top = 20.0
+content_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xlnwo"]
 content_margin_left = 10.0
@@ -150,6 +152,7 @@ autowrap_mode = 2
 
 [node name="MenuNav" type="VBoxContainer" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer" unique_id=325234678]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="DrinksLabel" type="Label" parent="Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav" unique_id=1651778640]
 layout_mode = 2

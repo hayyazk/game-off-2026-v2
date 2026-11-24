@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bwus4du1nlwh7"]
+
+[ext_resource type="Script" uid="uid://cevcns3fwnue0" path="res://Scripts/OrderStage/Tables/table.gd" id="1_q2t4c"]
+
+[node name="OneTable" type="Node2D" unique_id=1936841431]
+script = ExtResource("1_q2t4c")

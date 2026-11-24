@@ -1,14 +1,11 @@
 extends PanelContainer
 
-signal order_sent(table_number : int, order : Dictionary[String, int])
-
-# TODO: warning popup, send to kitchen, show/hide tablet
+signal order_sent(table_num : int, order : Dictionary[String, int])
 
 @onready var menu_nav_buttons = $Panel/Control/HBoxContainer/LeftSidebar/VBoxContainer/MenuNav
 @onready var scroll_container = $Panel/Control/HBoxContainer/ScrollContainer
 @onready var menu_sections = $Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer
 @onready var ordered_items = $Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/ScrollContainer/OrderedItems
-
 @onready var table_number = $Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/TableNumber/LineEdit
 @onready var send_to_kitchen = $Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/Button
 @onready var warning_popup = $Panel/Control/WarningPopup
@@ -27,6 +24,7 @@ var menu : Dictionary[String, Array] = {
 }
 
 var tablet_visible : bool = true
+var tablet_active : bool = true
 var ordered_items_tracker : Dictionary[String, int] = {}
 
 # ----- CORE MECHANICS -----
@@ -95,8 +93,10 @@ func _send_to_kitchen():
 	elif len(ordered_items_tracker) == 0:
 		show_popup(1)
 	else:
-		show_popup(2)
+		await show_popup(2)
 		order_sent.emit(int(table_number.text), ordered_items_tracker)
+		hide_tablet()
+		tablet_active = false
 		
 func show_popup(id : int):
 	warning_popup.text = warning_texts[id]["text"]
@@ -110,11 +110,12 @@ func show_popup(id : int):
 	tween.tween_property(warning_popup, "position:x", 25, 0.2)
 	tween.tween_interval(1.5)
 	tween.tween_property(warning_popup, "position:x", -450, 0.2)
+	await tween.finished
 
 # ----- SHOW/HIDE TABLET -----
 
 func _input(event):
-	if event.is_action("ToggleTablet"):
+	if event.is_action("ToggleTablet") and tablet_active:
 		if tablet_visible:
 			hide_tablet()
 		else:

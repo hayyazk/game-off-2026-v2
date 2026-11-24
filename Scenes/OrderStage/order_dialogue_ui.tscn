@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cq632nfdsg43"]
+
+[ext_resource type="Script" uid="uid://55exfk7aecbf" path="res://Scripts/OrderStage/order_dialogue_ui.gd" id="1_n2h0s"]
+[ext_resource type="PackedScene" uid="uid://vgrwmsejp5sf" path="res://Scenes/Dialogue/customer_box.tscn" id="1_xara5"]
+[ext_resource type="Script" uid="uid://di8r31k0pt7n5" path="res://Dialogue/DialoguePools/customer_dialogue_pool.gd" id="2_nb021"]
+
+[node name="OrderDialogueUI" type="CanvasLayer" unique_id=990099389]
+script = ExtResource("1_n2h0s")
+
+[node name="CustomerDialoguePool" type="Node2D" parent="." unique_id=331206722]
+script = ExtResource("2_nb021")
+
+[node name="CustomerBox" parent="." unique_id=104556867 instance=ExtResource("1_xara5")]
+visible = false

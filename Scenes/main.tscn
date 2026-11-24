@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://qifhh0q6g07m"]
 
-[ext_resource type="PackedScene" uid="uid://wdpxbep6pylh" path="res://Scenes/Tablet/tablet.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://c0jnega14lety" path="res://Scenes/OrderStage/order_stage.tscn" id="1_jjgbg"]
 
 [node name="Main" type="Node2D" unique_id=1595790890]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1261400371]
-
-[node name="Tablet" parent="CanvasLayer" unique_id=223197024 instance=ExtResource("1_jjgbg")]
+[node name="OrderStage" parent="." unique_id=416478241 instance=ExtResource("1_jjgbg")]
