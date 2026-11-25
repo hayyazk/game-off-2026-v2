@@ -2,23 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://wdpxbep6pylh" path="res://Scenes/Tablet/tablet.tscn" id="1_5ik2w"]
 [ext_resource type="Script" uid="uid://bfai1ygm0po8j" path="res://Scripts/OrderStage/order_stage.gd" id="1_e8v7b"]
-[ext_resource type="Texture2D" uid="uid://d0e1f237c0ohi" path="res://Textures/Tables/customer_1_0.png" id="2_htvk0"]
-[ext_resource type="Texture2D" uid="uid://bnp6ju0hpy85d" path="res://Textures/Tables/table_1.png" id="3_pxsle"]
+[ext_resource type="PackedScene" uid="uid://ckdyteifxsg7q" path="res://Scenes/OrderStage/table_scene.tscn" id="2_htvk0"]
 [ext_resource type="PackedScene" uid="uid://cq632nfdsg43" path="res://Scenes/OrderStage/order_dialogue_ui.tscn" id="4_pxsle"]
 
 [node name="OrderStage" type="Node2D" unique_id=416478241]
 script = ExtResource("1_e8v7b")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=341897951]
-position = Vector2(608, 400)
-texture = ExtResource("2_htvk0")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1062035766]
-offset_left = 8.0
-offset_top = 600.0
-offset_right = 1208.0
-offset_bottom = 672.0
-texture = ExtResource("3_pxsle")
+[node name="TableScene" parent="." unique_id=1410492904 instance=ExtResource("2_htvk0")]
 
 [node name="OrderDialogueUI" parent="." unique_id=990099389 instance=ExtResource("4_pxsle")]
 

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ckdyteifxsg7q"]
+
+[ext_resource type="Script" uid="uid://ct030arjqfiww" path="res://Scripts/OrderStage/table_scene.gd" id="1_2fae3"]
+[ext_resource type="Texture2D" uid="uid://d0e1f237c0ohi" path="res://Textures/Tables/customer_1_0.png" id="1_bkee2"]
+[ext_resource type="Texture2D" uid="uid://bnp6ju0hpy85d" path="res://Textures/Tables/table_1.png" id="2_2fae3"]
+
+[node name="TableScene" type="Node2D" unique_id=1410492904]
+script = ExtResource("1_2fae3")
+
+[node name="OneTable" type="Node2D" parent="." unique_id=2133571865]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="OneTable" unique_id=255215043]
+position = Vector2(600, 328)
+texture = ExtResource("1_bkee2")
+
+[node name="Sprite2D" type="Sprite2D" parent="OneTable" unique_id=403674144]
+position = Vector2(600, 640)
+texture = ExtResource("2_2fae3")
+
+[node name="TwoTable" type="Node2D" parent="." unique_id=1109489849]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="TwoTable" unique_id=409646522]
+position = Vector2(300, 328)
+texture = ExtResource("1_bkee2")
+
+[node name="Sprite2D3" type="Sprite2D" parent="TwoTable" unique_id=1848968771]
+position = Vector2(900, 328)
+texture = ExtResource("1_bkee2")
+
+[node name="Sprite2D" type="Sprite2D" parent="TwoTable" unique_id=1944926107]
+position = Vector2(600, 640)
+texture = ExtResource("2_2fae3")
+
+[node name="FourTable" type="Node2D" parent="." unique_id=1515000171]
+visible = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="FourTable" unique_id=1552218790]
+position = Vector2(300, 328)
+texture = ExtResource("1_bkee2")
+
+[node name="Sprite2D3" type="Sprite2D" parent="FourTable" unique_id=1975676214]
+position = Vector2(450, 328)
+texture = ExtResource("1_bkee2")
+
+[node name="Sprite2D4" type="Sprite2D" parent="FourTable" unique_id=681812548]
+position = Vector2(750, 328)
+texture = ExtResource("1_bkee2")
+
+[node name="Sprite2D5" type="Sprite2D" parent="FourTable" unique_id=506266871]
+position = Vector2(900, 328)
+texture = ExtResource("1_bkee2")
+
+[node name="Sprite2D" type="Sprite2D" parent="FourTable" unique_id=858350850]
+position = Vector2(600, 640)
+texture = ExtResource("2_2fae3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2090437669]
+visible = false
+modulate = Color(1, 1, 1, 0.24705882)
+offset_right = 1200.0
+offset_bottom = 675.0
+color = Color(0, 0, 0, 1)
