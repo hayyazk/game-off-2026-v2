@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dv5rcvvxf7r5t"]
+
+[ext_resource type="LabelSettings" uid="uid://c38cpmjckl3hy" path="res://Resources/LabelSettings/lucas_dialogue.tres" id="1_vh3ei"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlnwo"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.21362808, 0.108353384, 0.10235884, 1)
+
+[node name="LucasBox" type="Label" unique_id=2039936529]
+custom_minimum_size = Vector2(700, 150)
+custom_maximum_size = Vector2(700, 150)
+offset_left = 250.0
+offset_top = 480.0
+offset_right = 950.0
+offset_bottom = 630.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_xlnwo")
+text = "Lorem ipsum dolor sit amet Lorem ipsum dolor sit ametLorem ipsum dolor sit amet"
+label_settings = ExtResource("1_vh3ei")
+autowrap_mode = 2

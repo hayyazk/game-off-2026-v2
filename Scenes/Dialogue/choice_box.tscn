@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bpo3ex2pkdnls"]
+
+[ext_resource type="FontFile" uid="uid://c1mow2vas0l2y" path="res://Resources/Fonts/Basic-Regular.ttf" id="1_7fnw1"]
+[ext_resource type="StyleBox" uid="uid://dcoun2cmdg763" path="res://Resources/Buttons/choice_normal.tres" id="2_x7fff"]
+[ext_resource type="StyleBox" uid="uid://cmq61apkllxse" path="res://Resources/Buttons/choice_hoverpressed.tres" id="3_5qjgb"]
+[ext_resource type="Script" uid="uid://30pufxaaffc5" path="res://Scripts/Dialogue/choice_box.gd" id="4_x7fff"]
+
+[node name="ChoiceBox" type="Button" unique_id=1327581552]
+theme_override_fonts/font = ExtResource("1_7fnw1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("2_x7fff")
+theme_override_styles/pressed = ExtResource("3_5qjgb")
+theme_override_styles/hover = ExtResource("3_5qjgb")
+theme_override_styles/hover_pressed = ExtResource("3_5qjgb")
+text = "Don't drink (Easy difficulty)"
+script = ExtResource("4_x7fff")

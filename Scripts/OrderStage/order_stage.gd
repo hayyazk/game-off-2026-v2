@@ -3,7 +3,7 @@ extends Node2D
 @onready var dialogue_ui = $OrderDialogueUI
 @onready var tablet = $CanvasLayer/Tablet
 
-var patience : int = 100
+var patience : float = 100.0
 var current_order = [["Black Coffee", "Pasta Carbonara"], ["Gin & Tonic"], ["Batagor", "Orange Juice", "Chicken Ricebowl"]]
 var pos_ids = [0, 1, 2]
 
@@ -23,7 +23,8 @@ func _input(event):
 
 func start_ordering_sequence():
 	sequence_done = false
-	dialogue_ui.show_dialogue(
+	dialogue_ui.get_dialogue(
+		"order",
 		pos_ids[0],
 		current_order[0][0],
 		true
@@ -32,14 +33,23 @@ func start_ordering_sequence():
 
 func continue_sequence():
 	if not sequence_done:
-		dialogue_ui.show_dialogue(
-			pos_ids[current_order_id],
-			current_order[current_order_id][current_item_id],
-			false
-		)
-		progress_order_sequence()
+		var is_misc = randf() < 0.3
+		if is_misc:
+			print("got it")
+			dialogue_ui.get_dialogue(
+				"misc",
+				pos_ids[current_order_id],
+			)
+		else:
+			dialogue_ui.get_dialogue(
+				"order",
+				pos_ids[current_order_id],
+				current_order[current_order_id][current_item_id]
+			)
+			progress_order_sequence()
 	else:
 		dialogue_ui.hide_dialogue()
+		dialogue_ui.finish_sequence()
 
 func progress_order_sequence():
 	if current_item_id < len(current_order[current_order_id]) - 1:

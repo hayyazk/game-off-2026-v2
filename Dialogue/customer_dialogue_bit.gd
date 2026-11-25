@@ -14,4 +14,7 @@ func _init(
 	next_lines = inp_next_lines
 
 func get_text() -> String:
-	return text % item
+	if item != "":
+		return text % item
+	else:
+		return text

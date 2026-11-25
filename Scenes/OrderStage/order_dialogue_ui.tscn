@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://55exfk7aecbf" path="res://Scripts/OrderStage/order_dialogue_ui.gd" id="1_n2h0s"]
 [ext_resource type="PackedScene" uid="uid://vgrwmsejp5sf" path="res://Scenes/Dialogue/customer_box.tscn" id="1_xara5"]
 [ext_resource type="Script" uid="uid://di8r31k0pt7n5" path="res://Dialogue/DialoguePools/customer_dialogue_pool.gd" id="2_nb021"]
+[ext_resource type="PackedScene" uid="uid://cwfcwmxks1bnq" path="res://Scenes/Dialogue/choice_container.tscn" id="4_pfi7m"]
+[ext_resource type="PackedScene" uid="uid://dv5rcvvxf7r5t" path="res://Scenes/Dialogue/lucas_box.tscn" id="5_6vtqi"]
 
 [node name="OrderDialogueUI" type="CanvasLayer" unique_id=990099389]
 script = ExtResource("1_n2h0s")
@@ -11,4 +13,13 @@ script = ExtResource("1_n2h0s")
 script = ExtResource("2_nb021")
 
 [node name="CustomerBox" parent="." unique_id=104556867 instance=ExtResource("1_xara5")]
+visible = false
+offset_top = 80.0
+offset_bottom = 380.0
+text = "Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet"
+
+[node name="ChoiceContainer" parent="." unique_id=1626094262 instance=ExtResource("4_pfi7m")]
+visible = false
+
+[node name="LucasBox" parent="." unique_id=2039936529 instance=ExtResource("5_6vtqi")]
 visible = false

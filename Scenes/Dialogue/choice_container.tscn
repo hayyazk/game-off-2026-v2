@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cwfcwmxks1bnq"]
+
+[ext_resource type="Script" uid="uid://vkq0twccmgtl" path="res://Scripts/Dialogue/choice_container.gd" id="1_ok5wl"]
+
+[node name="ChoiceContainer" type="HBoxContainer" unique_id=1626094262]
+offset_left = 104.0
+offset_top = 416.0
+offset_right = 1104.0
+offset_bottom = 457.0
+theme_override_constants/separation = 20
+alignment = 1
+script = ExtResource("1_ok5wl")

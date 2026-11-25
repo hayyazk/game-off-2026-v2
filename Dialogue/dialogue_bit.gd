@@ -16,3 +16,9 @@ func _init(
 	text = inp_text
 	hide_prev = inp_hide_prev
 	next_lines = inp_next_lines
+
+func get_text():
+	return text
+
+func has_next_lines():
+	return len(next_lines) > 0

@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://c38cpmjckl3hy"]
+
+[ext_resource type="FontFile" uid="uid://c1mow2vas0l2y" path="res://Resources/Fonts/Basic-Regular.ttf" id="1_rjok7"]
+
+[resource]
+font = ExtResource("1_rjok7")
+font_size = 24
+font_color = Color(0.9687019, 0.89469, 0.8727757, 1)
