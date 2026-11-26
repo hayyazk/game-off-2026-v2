@@ -1,13 +1,18 @@
 extends Node2D
 
+# TODO: LUCY
+
 @onready var dialogue_ui = $OrderDialogueUI
 @onready var tablet = $CanvasLayer/Tablet
 @onready var table_scene = $TableScene
+@onready var ready_button = $ChoiceBox
+@onready var focus_bar = $FocusBar
 
 var patience : float = 100.0
 var current_order = []
 var pos_ids = []
 
+var table_number : int = 0
 var current_order_id :  int = 0
 var current_item_id : int = 0
 var sequence_done : bool = false
@@ -17,10 +22,13 @@ func _ready():
 	tablet.tablet_active = true
 	
 	dialogue_ui.progress_dialogue.connect(continue_sequence)
+	ready_button.pressed.connect(_on_ready_pressed)
+	
+	generate_orders()
 
-func _input(event):
-	if event.is_action_pressed("Testing"):
-		start_ordering_sequence()
+func _on_ready_pressed():
+	start_ordering_sequence()
+	ready_button.hide()
 
 func generate_orders():
 	var n_customers = [1, 2, 4].pick_random()
@@ -68,40 +76,44 @@ func generate_orders():
 	current_order = order_lists
 
 func start_ordering_sequence():
-	generate_orders()
-	
 	sequence_done = false
 	dialogue_ui.get_dialogue(
-		"order",
-		pos_ids[0],
-		current_order[0][0],
-		true
+		"greeting",
+		pos_ids[0]
 	)
 	table_scene.highlight_customer(0)
-	progress_order_sequence()
 
 func continue_sequence():
 	if not sequence_done:
 		table_scene.highlight_customer(current_order_id)
+		
+		var focus = focus_bar.value
+		if focus > 80.0:
+			focus = 100.0
 		
 		var is_misc = randf() < 0.3
 		if is_misc:
 			dialogue_ui.get_dialogue(
 				"misc",
 				pos_ids[current_order_id],
+				focus
 			)
 		else:
 			dialogue_ui.get_dialogue(
 				"order",
 				pos_ids[current_order_id],
+				focus,
 				current_order[current_order_id][current_item_id]
 			)
 			progress_order_sequence()
 	else:
 		dialogue_ui.hide_dialogue()
 		dialogue_ui.finish_sequence()
-		table_scene.hide_table_scene()
+		#table_scene.hide_table_scene()
 		table_scene.unhighlight_customers()
+		
+		# FOR TESTING DELETE LATER
+		ready_button.show()
 
 func progress_order_sequence():
 	if current_item_id < len(current_order[current_order_id]) - 1:

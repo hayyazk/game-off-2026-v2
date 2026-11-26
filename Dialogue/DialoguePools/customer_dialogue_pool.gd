@@ -3,12 +3,11 @@ extends Node
 var chosen_order_bits : Array = []
 var chosen_misc_bits : Array = []
 
-func get_order_bit(item_name : String, first_order : bool = false) -> CustomerDialogue:
-	var pool = order_pool["either"].duplicate(true)
-	if first_order:
-		pool.append_array(order_pool["first"])
-	else:
-		pool.append_array(order_pool["next"])
+func get_greeting_bit() -> CustomerDialogue:
+	return greeting_pool.pick_random()
+
+func get_order_bit(item_name : String) -> CustomerDialogue:
+	var pool = order_pool.duplicate()
 	
 	for order_bit in chosen_order_bits:
 		pool.erase(order_bit)
@@ -36,30 +35,28 @@ func get_misc_bit() -> CustomerDialogue:
 
 # ----- DIALOGUE POOLS -----
 
-var order_pool : Dictionary[String, Array] = {
-	"first": [
-		CustomerDialogue.new("Yeah, I'll have the %s."),
-		CustomerDialogue.new("So, I'll have the %s."),
-		CustomerDialogue.new("I'll have a %s."),
-		CustomerDialogue.new("Well, first off, I'll have a %s."),
-	],
-	"either": [
-		CustomerDialogue.new("Do you guys have %s? I'll have that, if you do."),
-		CustomerDialogue.new("What do you think of %s? It's good, right? I'll have it."),
-		CustomerDialogue.new("I heard your %s is great. I'll have that."),
-		CustomerDialogue.new("I've just been craving %s! I'll have that."),
-		CustomerDialogue.new("I think I'll have %s, if you have it."),
-		CustomerDialogue.new("I heard this place is known for their %s. I think I'll have it."),
-	],
-	"next": [
-		CustomerDialogue.new("And I'll also have the %s."),
-		CustomerDialogue.new("And I'll have a %s."),
-		CustomerDialogue.new("And then I'll have the %s, please."),
-		CustomerDialogue.new("And then... uhhh... I'll have the %s."),
-		CustomerDialogue.new("Next, I'll take the %s."),
-		CustomerDialogue.new("And then I think I'll have the %s."),
-	]
-}
+var greeting_pool : Array = [
+	CustomerDialogue.new("Ready as I'll ever be!"),
+	CustomerDialogue.new("Yup!"),
+	CustomerDialogue.new("I'm ready to order."),
+]
+
+var order_pool : Array = [
+	CustomerDialogue.new("Do you guys have %s? I'll have that, if you do."),
+	CustomerDialogue.new("What do you think of %s? It's good, right? I'll have it."),
+	CustomerDialogue.new("I heard your %s is great. I'll have that."),
+	CustomerDialogue.new("I've just been craving %s! I'll have that."),
+	CustomerDialogue.new("I think I'll have %s, if you have it."),
+	CustomerDialogue.new("I heard this place is known for their %s. I think I'll have it."),
+	CustomerDialogue.new("And I'll also have the %s."),
+	CustomerDialogue.new("And I'll have a %s."),
+	CustomerDialogue.new("And then I'll have the %s, please."),
+	CustomerDialogue.new("And then... uhhh... I'll have the %s."),
+	CustomerDialogue.new("Next, I'll take the %s."),
+	CustomerDialogue.new("And then I think I'll have the %s."),
+	CustomerDialogue.new("I'll have a %s."),
+	CustomerDialogue.new("Hmm... should I? Yeah, okay, I'll have the %s."),
+]
 
 var misc_pool : Array = [
 		CustomerDialogue.new("Say, how long have you been working here?", [

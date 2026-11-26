@@ -22,5 +22,5 @@ text = "Lorem ipsum dolor sit amet"
 label_settings = ExtResource("1_28ikt")
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 script = ExtResource("2_07xoc")

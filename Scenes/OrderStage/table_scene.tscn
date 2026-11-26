@@ -7,6 +7,11 @@
 [node name="TableScene" type="Node2D" unique_id=1410492904]
 script = ExtResource("1_2fae3")
 
+[node name="Background" type="ColorRect" parent="." unique_id=361671167]
+offset_right = 1200.0
+offset_bottom = 675.0
+color = Color(0.123984285, 0.15573844, 0.21315065, 1)
+
 [node name="OneTable" type="Node2D" parent="." unique_id=2133571865]
 visible = false
 

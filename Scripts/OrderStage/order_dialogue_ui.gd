@@ -9,12 +9,13 @@ signal progress_dialogue
 
 var next_lines : Array[DialogueBit]
 var current_pos_id : int 
+var dialogue_finished : bool = true
 
 func _ready():
 	choice_container.choice_pressed.connect(_on_choice_pressed)
 
 func _input(event):
-	if event.is_action_pressed("ProgressDialogue") and customer_box.visible and not get_parent().tablet.tablet_visible:
+	if event.is_action_pressed("ProgressDialogue") and not dialogue_finished and not get_parent().tablet.tablet_visible:
 		_on_progress_dialogue()
 
 func _on_progress_dialogue():
@@ -25,22 +26,26 @@ func _on_progress_dialogue():
 	else:
 		progress_dialogue.emit()
 
-func get_dialogue(type : String, pos_id : int, item_name : String = "", first : bool = false):
+func get_dialogue(type : String, pos_id : int, focus : float = 100.0, item_name : String = ""):
 	current_pos_id = pos_id
 	
 	var dialogue_bit : CustomerDialogue
 	if type == "order":
-		dialogue_bit = dialogue_pool.get_order_bit(item_name, first)
+		dialogue_bit = dialogue_pool.get_order_bit(item_name)
 	elif type == "misc":
 		dialogue_bit = dialogue_pool.get_misc_bit()
+	elif type == "greeting":
+		dialogue_bit = dialogue_pool.get_greeting_bit()
 	
 	if dialogue_bit == null:
 		progress_dialogue.emit()
 		return
 	
-	show_dialogue(dialogue_bit)
+	show_dialogue(dialogue_bit, focus)
 
-func show_dialogue(dialogue_bit : DialogueBit):
+func show_dialogue(dialogue_bit : DialogueBit, focus : float = 100.0):
+	dialogue_finished = false
+	
 	if dialogue_bit.hide_prev:
 		hide_dialogue()
 	
@@ -48,7 +53,7 @@ func show_dialogue(dialogue_bit : DialogueBit):
 	
 	if dialogue_bit.type == "customer":
 		customer_box.pos_id = current_pos_id
-		customer_box.text = dialogue_bit.get_text()
+		customer_box.text = obscure_text(dialogue_bit.get_text(), focus)
 		customer_box.reset_size()
 		customer_box.show()
 	elif dialogue_bit.type == "lucas":
@@ -58,6 +63,16 @@ func show_dialogue(dialogue_bit : DialogueBit):
 		choice_container.add_order_choice(dialogue_bit)
 		choice_container.show()
 
+func obscure_text(text : String, focus : float):
+	var result : String = ""
+	var perc : float = focus / 100.0
+	for ch in text:
+		if randf() > perc:
+			result += "~"
+		else:
+			result += ch
+	return result
+
 func hide_dialogue():
 	customer_box.hide()
 	choice_container.hide()
@@ -66,6 +81,7 @@ func hide_dialogue():
 func finish_sequence():
 	dialogue_pool.chosen_order_bits.clear()
 	dialogue_pool.chosen_misc_bits.clear()
+	dialogue_finished = true
 	
 func _on_choice_pressed(order_choice_bit : OrderChoiceDialogue):
 	var raw : float = get_parent().patience + float(order_choice_bit.outcome)

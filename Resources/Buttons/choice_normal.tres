@@ -5,4 +5,4 @@ content_margin_left = 15.0
 content_margin_top = 5.0
 content_margin_right = 15.0
 content_margin_bottom = 5.0
-bg_color = Color(0.21568628, 0.10980392, 0.101960786, 1)
+bg_color = Color(0.099149115, 0.038609773, 0.034334656, 1)
