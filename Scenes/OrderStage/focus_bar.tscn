@@ -21,6 +21,5 @@ offset_bottom = 67.0
 theme_override_colors/font_color = Color(0.09316074, 0.09316083, 0.09316114, 1)
 theme_override_styles/background = SubResource("StyleBoxFlat_xlnwo")
 theme_override_styles/fill = SubResource("StyleBoxFlat_vhtd1")
-step = 0.001
 value = 100.0
 script = ExtResource("1_2csbt")
