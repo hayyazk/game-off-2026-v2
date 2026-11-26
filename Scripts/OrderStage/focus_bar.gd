@@ -4,8 +4,12 @@ var base_drain_rate: float = 0.5
 var max_drain_rate: float = 1.0
 var fill_rate: float = 2.0
 var is_draining: bool = true
+var is_frozen : bool = false
 
 func _process(delta: float):
+	if is_frozen:
+		return
+	
 	var holding_shift = Input.is_action_pressed("Shift")
 	
 	if holding_shift:

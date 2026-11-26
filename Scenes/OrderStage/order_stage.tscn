@@ -3,9 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://wdpxbep6pylh" path="res://Scenes/Tablet/tablet.tscn" id="1_5ik2w"]
 [ext_resource type="Script" uid="uid://bfai1ygm0po8j" path="res://Scripts/OrderStage/order_stage.gd" id="1_e8v7b"]
 [ext_resource type="PackedScene" uid="uid://ckdyteifxsg7q" path="res://Scenes/OrderStage/table_scene.tscn" id="2_htvk0"]
-[ext_resource type="Texture2D" uid="uid://dwdukiqmkmkx7" path="res://Textures/Lucy/lucy_0.png" id="3_7xalc"]
+[ext_resource type="PackedScene" uid="uid://dw3ywnfivy0eq" path="res://Scenes/Lucy/lucy_scene.tscn" id="3_x0xej"]
 [ext_resource type="PackedScene" uid="uid://cq632nfdsg43" path="res://Scenes/OrderStage/order_dialogue_ui.tscn" id="4_pxsle"]
-[ext_resource type="Texture2D" uid="uid://bsf3opp3os4ym" path="res://Textures/Lucy/lucy_table.png" id="4_x0xej"]
 [ext_resource type="PackedScene" uid="uid://bnlj3ajesqbya" path="res://Scenes/OrderStage/focus_bar.tscn" id="7_x0xej"]
 [ext_resource type="PackedScene" uid="uid://bpo3ex2pkdnls" path="res://Scenes/Dialogue/choice_box.tscn" id="8_f6ado"]
 
@@ -14,22 +13,10 @@ script = ExtResource("1_e8v7b")
 
 [node name="TableScene" parent="." unique_id=1410492904 instance=ExtResource("2_htvk0")]
 
-[node name="LucyScene" type="Node2D" parent="." unique_id=1025886474]
+[node name="LucyScene" parent="." unique_id=1525859268 node_paths=PackedStringArray("focus_bar") instance=ExtResource("3_x0xej")]
 visible = false
-z_index = 3
-
-[node name="Background" type="ColorRect" parent="LucyScene" unique_id=1821798049]
-offset_right = 1200.0
-offset_bottom = 675.0
-color = Color(0.99215686, 0.93333334, 0.9254902, 1)
-
-[node name="Lucy" type="Sprite2D" parent="LucyScene" unique_id=1457985761]
-position = Vector2(600, 320)
-texture = ExtResource("3_7xalc")
-
-[node name="Table" type="Sprite2D" parent="LucyScene" unique_id=1432448345]
-position = Vector2(600, 624)
-texture = ExtResource("4_x0xej")
+modulate = Color(1, 1, 1, 0)
+focus_bar = NodePath("../FocusBar")
 
 [node name="OrderDialogueUI" parent="." unique_id=990099389 instance=ExtResource("4_pxsle")]
 
@@ -41,6 +28,7 @@ offset_top = -25.0
 offset_bottom = 575.0
 
 [node name="FocusBar" parent="." unique_id=2027951504 instance=ExtResource("7_x0xej")]
+z_index = 10
 
 [node name="ChoiceBox" parent="." unique_id=1327581552 instance=ExtResource("8_f6ado")]
 offset_left = 488.0

@@ -27,9 +27,11 @@ window/stretch/scale_mode="integer"
 folder_colors={
 "res://Dialogue/": "blue",
 "res://Scenes/Dialogue/": "blue",
+"res://Scenes/Lucy/": "red",
 "res://Scenes/OrderStage/": "orange",
 "res://Scenes/Tablet/": "purple",
 "res://Scripts/Dialogue/": "blue",
+"res://Scripts/Lucy/": "red",
 "res://Scripts/OrderStage/": "orange",
 "res://Scripts/Tablet/": "purple"
 }
