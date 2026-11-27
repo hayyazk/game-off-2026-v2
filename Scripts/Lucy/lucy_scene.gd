@@ -5,7 +5,7 @@ signal with_lucy
 @onready var lucy = $Lucy
 
 @export var focus_bar : ProgressBar
-var modulate_speed : float = 2.0
+var modulate_speed : float = 0.5
 
 var lucy_visible : bool = false
 
@@ -15,6 +15,7 @@ func _process(delta):
 	if holding_shift:
 		if focus_bar.value >= 85 and visible:
 			focus_bar.is_frozen = true
+			modulate.a = 1.0
 			if not lucy_visible:
 				var tween = create_tween()
 				lucy.show()
@@ -40,7 +41,3 @@ func _get_modulate_speed(focus: float):
 	
 func end_lucy():
 	focus_bar.is_frozen = false
-
-func _input(event):
-	if event.is_action_pressed("Testing"):
-		end_lucy()

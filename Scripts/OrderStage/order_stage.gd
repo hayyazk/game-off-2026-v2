@@ -31,6 +31,7 @@ func _ready():
 	lucy_dialogue_ui.progress_lucy_dialogue.connect(continue_lucy_sequence)
 	
 	generate_orders()
+	print(current_order)
 
 func _input(event):
 	if event.is_action_pressed("ToggleTablet") and tablet_hint.visible:
@@ -143,6 +144,9 @@ func progress_order_sequence():
 		current_order_id = 0
 		current_item_id = 0
 
+func get_current_order_item() -> String:
+	return current_order[current_order_id][current_item_id]
+
 # ----- LUCY -----
 
 var current_lucy_convo : int = 0
@@ -151,6 +155,7 @@ var lucy_sequence_done : bool = true
 
 func _on_with_lucy():
 	dialogue_ui.hide()
+	lucy_dialogue_ui.show()
 	start_lucy_sequence()
 
 func start_lucy_sequence():
@@ -171,11 +176,14 @@ func continue_lucy_sequence():
 	else:
 		lucy_dialogue_ui.hide_dialogue()
 		lucy_scene.end_lucy()
+		dialogue_ui.show()
+		#continue_sequence()
 
 func progress_lucy_sequence():
 	if current_lucy_convo_id < lucy_dialogue_ui.get_convo_len(current_lucy_convo) - 1:
 		current_lucy_convo_id += 1
 	else:
+		print("excuse me? ", current_lucy_convo_id, " ", current_lucy_convo)
 		lucy_sequence_done = true
 		current_lucy_convo += 1
 		current_lucy_convo_id = 0

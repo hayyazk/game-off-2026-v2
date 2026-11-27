@@ -23,6 +23,7 @@ focus_bar = NodePath("../FocusBar")
 [node name="OrderDialogueUI" parent="." unique_id=990099389 instance=ExtResource("4_pxsle")]
 
 [node name="LucyDialogueUI" parent="." unique_id=615615410 node_paths=PackedStringArray("order_stage") instance=ExtResource("5_f6ado")]
+visible = false
 order_stage = NodePath("..")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=617349335]

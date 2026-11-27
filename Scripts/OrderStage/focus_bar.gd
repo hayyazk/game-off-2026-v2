@@ -1,6 +1,6 @@
 extends ProgressBar
 
-var base_drain_rate: float = 2.0
+var base_drain_rate: float = 0.5
 var max_drain_rate: float = 5.0
 var fill_rate: float = 5.0
 var is_draining: bool = true

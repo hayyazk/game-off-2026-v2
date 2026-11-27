@@ -19,7 +19,7 @@ func _ready():
 
 func _input(event):
 	if event.is_action_pressed("ProgressDialogue") and not event.echo and not dialogue_finished and not get_parent().tablet.tablet_visible and not is_in_choice and visible:
-			_on_progress_dialogue()
+		_on_progress_dialogue()
 
 func _on_progress_dialogue():
 	if len(next_lines) > 0:
@@ -53,7 +53,23 @@ func show_dialogue(dialogue_bit : DialogueBit):
 		is_in_choice = true
 		choice_container.add_choice(dialogue_bit)
 		choice_container.show()
-	
+	elif dialogue_bit.type == "customer":
+		if order_stage.sequence_done:
+			var next_id = order_stage.current_lucy_convo_id + 1
+			if next_id < get_convo_len(order_stage.current_lucy_convo):
+				order_stage.current_lucy_convo_id = next_id
+				get_dialogue(order_stage.current_lucy_convo, order_stage.current_lucy_convo_id)
+			else:
+				order_stage.lucy_sequence_done = true
+				order_stage.current_lucy_convo += 1
+				order_stage.current_lucy_convo_id = 0
+		else:
+			var item_name = order_stage.get_current_order_item()
+			order_stage.progress_order_sequence()
+			dialogue_bit.item = item_name
+			cust_box.text = dialogue_bit.get_text()
+			cust_box.show()
+		
 func hide_dialogue():
 	lucy_box.hide()
 	cust_box.hide()
