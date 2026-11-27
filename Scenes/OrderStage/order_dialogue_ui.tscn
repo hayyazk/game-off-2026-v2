@@ -23,3 +23,5 @@ visible = false
 
 [node name="LucasBox" parent="." unique_id=2039936529 instance=ExtResource("5_6vtqi")]
 visible = false
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

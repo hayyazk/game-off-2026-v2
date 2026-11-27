@@ -13,10 +13,10 @@ var dialogue_finished : bool = true
 var is_in_choice : bool = false
 
 func _ready():
-	choice_container.choice_pressed.connect(_on_choice_pressed)
+	choice_container.order_choice_pressed.connect(_on_choice_pressed)
 
 func _input(event):
-	if event.is_action_pressed("ProgressDialogue") and not event.echo and not dialogue_finished and not get_parent().tablet.tablet_visible and not is_in_choice:
+	if event.is_action_pressed("ProgressDialogue") and not event.echo and not dialogue_finished and not get_parent().tablet.tablet_visible and not is_in_choice and visible:
 		if not Input.is_action_pressed("Shift"):
 			_on_progress_dialogue()
 
@@ -92,3 +92,6 @@ func _on_choice_pressed(order_choice_bit : OrderChoiceDialogue):
 	get_parent().patience = clampf(raw, 0, 100)
 	next_lines = order_choice_bit.next_lines
 	_on_progress_dialogue()
+
+#func _on_visibility_changed():
+	#hide_dialogue()

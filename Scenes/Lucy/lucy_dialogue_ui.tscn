@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://g8ao3eaves20"]
+
+[ext_resource type="Script" uid="uid://clg8wjy7p6f5t" path="res://Scripts/Lucy/lucy_dialogue_ui.gd" id="1_n7ak5"]
+[ext_resource type="Script" uid="uid://di8r31k0pt7n5" path="res://Dialogue/DialoguePools/customer_dialogue_pool.gd" id="2_imhnh"]
+[ext_resource type="PackedScene" uid="uid://d0ljllhulhibg" path="res://Scenes/Dialogue/lucy_box.tscn" id="2_n7ak5"]
+[ext_resource type="Script" uid="uid://4dfjsphtiok5" path="res://Dialogue/DialoguePools/lucy_dialogue_pool.gd" id="2_w82pw"]
+[ext_resource type="PackedScene" uid="uid://vgrwmsejp5sf" path="res://Scenes/Dialogue/customer_box.tscn" id="3_imhnh"]
+[ext_resource type="PackedScene" uid="uid://cwfcwmxks1bnq" path="res://Scenes/Dialogue/choice_container.tscn" id="6_x8j7u"]
+[ext_resource type="PackedScene" uid="uid://dv5rcvvxf7r5t" path="res://Scenes/Dialogue/lucas_box.tscn" id="7_tk8x6"]
+
+[node name="LucyDialogueUI" type="CanvasLayer" unique_id=615615410]
+script = ExtResource("1_n7ak5")
+
+[node name="CustomerDialoguePool" type="Node2D" parent="." unique_id=144889209]
+script = ExtResource("2_imhnh")
+
+[node name="LucyDialoguePool" type="Node2D" parent="." unique_id=1878620392]
+script = ExtResource("2_w82pw")
+
+[node name="LucyBox" parent="." unique_id=384177245 instance=ExtResource("2_n7ak5")]
+visible = false
+
+[node name="CustomerBox" parent="." unique_id=126768657 instance=ExtResource("3_imhnh")]
+visible = false
+offset_left = 750.0
+offset_right = 950.0
+
+[node name="ChoiceContainer" parent="." unique_id=1626094262 instance=ExtResource("6_x8j7u")]
+visible = false
+
+[node name="LucasBox" parent="." unique_id=2039936529 instance=ExtResource("7_tk8x6")]
+visible = false

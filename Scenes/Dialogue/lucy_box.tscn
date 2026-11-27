@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d0ljllhulhibg"]
+
+[ext_resource type="LabelSettings" uid="uid://dvuohj6xdbvtu" path="res://Resources/LabelSettings/lucy_dialogue.tres" id="1_v7q2y"]
+[ext_resource type="Script" uid="uid://bcjxc7ac77pg6" path="res://Scripts/Dialogue/lucy_box.gd" id="2_83iih"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uoxf"]
+content_margin_left = 5.0
+content_margin_top = 15.0
+content_margin_right = 5.0
+content_margin_bottom = 15.0
+bg_color = Color(0.9920097, 0.9037734, 0.90053505, 1)
+
+[node name="LucyBox" type="Label" unique_id=384177245]
+custom_minimum_size = Vector2(200, 100)
+custom_maximum_size = Vector2(200, 300)
+offset_left = 250.0
+offset_top = 140.0
+offset_right = 450.0
+offset_bottom = 269.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_6uoxf")
+text = "Lorem ipsum dolor sit amet"
+label_settings = ExtResource("1_v7q2y")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+script = ExtResource("2_83iih")

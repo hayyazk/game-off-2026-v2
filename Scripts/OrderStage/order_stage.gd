@@ -7,6 +7,10 @@ extends Node2D
 @onready var table_scene = $TableScene
 @onready var ready_button = $ChoiceBox
 @onready var focus_bar = $FocusBar
+@onready var lucy_scene = $LucyScene
+@onready var tablet_hint = $CanvasLayer/Label
+@onready var focus_hint = $Label2
+@onready var lucy_dialogue_ui = $LucyDialogueUI
 
 var patience : float = 100.0
 var current_order = []
@@ -23,8 +27,21 @@ func _ready():
 	
 	dialogue_ui.progress_dialogue.connect(continue_sequence)
 	ready_button.pressed.connect(_on_ready_pressed)
+	lucy_scene.with_lucy.connect(_on_with_lucy)
+	lucy_dialogue_ui.progress_lucy_dialogue.connect(continue_lucy_sequence)
 	
 	generate_orders()
+
+func _input(event):
+	if event.is_action_pressed("ToggleTablet") and tablet_hint.visible:
+		tablet_hint.hide()
+	if event.is_action_pressed("Shift") and focus_hint.visible:
+		var tween = create_tween()
+		tween.tween_property(focus_hint, "modulate:a", 0.0, 0.2)
+		await tween.finished
+		focus_hint.hide()
+
+# ---- ORDERING -----
 
 func _on_ready_pressed():
 	start_ordering_sequence()
@@ -125,3 +142,40 @@ func progress_order_sequence():
 		sequence_done = true
 		current_order_id = 0
 		current_item_id = 0
+
+# ----- LUCY -----
+
+var current_lucy_convo : int = 0
+var current_lucy_convo_id : int = 0
+var lucy_sequence_done : bool = true
+
+func _on_with_lucy():
+	dialogue_ui.hide()
+	start_lucy_sequence()
+
+func start_lucy_sequence():
+	lucy_sequence_done = false
+	lucy_dialogue_ui.get_dialogue(
+		current_lucy_convo,
+		current_lucy_convo_id
+	)
+	progress_lucy_sequence()
+
+func continue_lucy_sequence():
+	if not lucy_sequence_done:
+		lucy_dialogue_ui.get_dialogue(
+			current_lucy_convo,
+			current_lucy_convo_id
+		)
+		progress_lucy_sequence()
+	else:
+		lucy_dialogue_ui.hide_dialogue()
+		lucy_scene.end_lucy()
+
+func progress_lucy_sequence():
+	if current_lucy_convo_id < lucy_dialogue_ui.get_convo_len(current_lucy_convo) - 1:
+		current_lucy_convo_id += 1
+	else:
+		lucy_sequence_done = true
+		current_lucy_convo += 1
+		current_lucy_convo_id = 0

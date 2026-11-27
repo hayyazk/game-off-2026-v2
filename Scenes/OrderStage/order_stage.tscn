@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ckdyteifxsg7q" path="res://Scenes/OrderStage/table_scene.tscn" id="2_htvk0"]
 [ext_resource type="PackedScene" uid="uid://dw3ywnfivy0eq" path="res://Scenes/Lucy/lucy_scene.tscn" id="3_x0xej"]
 [ext_resource type="PackedScene" uid="uid://cq632nfdsg43" path="res://Scenes/OrderStage/order_dialogue_ui.tscn" id="4_pxsle"]
+[ext_resource type="PackedScene" uid="uid://g8ao3eaves20" path="res://Scenes/Lucy/lucy_dialogue_ui.tscn" id="5_f6ado"]
+[ext_resource type="LabelSettings" uid="uid://cautakvpmcvxh" path="res://Resources/LabelSettings/hint_label.tres" id="7_lvcwn"]
 [ext_resource type="PackedScene" uid="uid://bnlj3ajesqbya" path="res://Scenes/OrderStage/focus_bar.tscn" id="7_x0xej"]
 [ext_resource type="PackedScene" uid="uid://bpo3ex2pkdnls" path="res://Scenes/Dialogue/choice_box.tscn" id="8_f6ado"]
 
@@ -20,6 +22,9 @@ focus_bar = NodePath("../FocusBar")
 
 [node name="OrderDialogueUI" parent="." unique_id=990099389 instance=ExtResource("4_pxsle")]
 
+[node name="LucyDialogueUI" parent="." unique_id=615615410 node_paths=PackedStringArray("order_stage") instance=ExtResource("5_f6ado")]
+order_stage = NodePath("..")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=617349335]
 layer = 5
 
@@ -27,8 +32,39 @@ layer = 5
 offset_top = -25.0
 offset_bottom = 575.0
 
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2054108144]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.5
+offset_top = -32.0
+offset_right = 102.5
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press [X] to Toggle Tablet"
+label_settings = ExtResource("7_lvcwn")
+
 [node name="FocusBar" parent="." unique_id=2027951504 instance=ExtResource("7_x0xej")]
 z_index = 10
+
+[node name="Label2" type="Label" parent="." unique_id=1144754825]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 497.5
+offset_top = 12.0
+offset_right = 702.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press [Shift] to Focus"
+label_settings = ExtResource("7_lvcwn")
+horizontal_alignment = 1
 
 [node name="ChoiceBox" parent="." unique_id=1327581552 instance=ExtResource("8_f6ado")]
 offset_left = 488.0

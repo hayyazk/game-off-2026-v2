@@ -23,3 +23,17 @@ theme_override_styles/background = SubResource("StyleBoxFlat_xlnwo")
 theme_override_styles/fill = SubResource("StyleBoxFlat_vhtd1")
 value = 100.0
 script = ExtResource("1_2csbt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=725666605]
+layout_mode = 0
+offset_left = 476.0
+offset_right = 480.0
+offset_bottom = 27.0
+color = Color(0.99956554, 0.57167345, 0.6031806, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1442704495]
+layout_mode = 0
+offset_left = 508.0
+offset_right = 512.0
+offset_bottom = 27.0
+color = Color(0.97798854, 0.029421076, 0.32015145, 1)
