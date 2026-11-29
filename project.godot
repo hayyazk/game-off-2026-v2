@@ -20,7 +20,7 @@ config/icon="res://icon.svg"
 window/size/viewport_width=1200
 window/size/viewport_height=675
 window/stretch/mode="canvas_items"
-window/stretch/scale_mode="integer"
+window/stretch/aspect="expand"
 
 [file_customization]
 
@@ -29,10 +29,12 @@ folder_colors={
 "res://Scenes/Dialogue/": "blue",
 "res://Scenes/Lucy/": "red",
 "res://Scenes/OrderStage/": "orange",
+"res://Scenes/RestoStage/": "yellow",
 "res://Scenes/Tablet/": "purple",
 "res://Scripts/Dialogue/": "blue",
 "res://Scripts/Lucy/": "red",
 "res://Scripts/OrderStage/": "orange",
+"res://Scripts/RestoStage/": "yellow",
 "res://Scripts/Tablet/": "purple"
 }
 

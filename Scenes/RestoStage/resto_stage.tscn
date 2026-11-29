@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://t2slgguumjgc"]
+
+[ext_resource type="Texture2D" uid="uid://c2vgwv0yon5t5" path="res://Textures/Resto/background.png" id="1_iw1ip"]
+[ext_resource type="Script" uid="uid://ck8f76cxxrtew" path="res://Scripts/RestoStage/resto_stage.gd" id="1_u27ii"]
+[ext_resource type="PackedScene" uid="uid://b7fam0efr1rrh" path="res://Scenes/RestoStage/resto_two_table.tscn" id="2_u27ii"]
+[ext_resource type="PackedScene" uid="uid://c7fu3ne5spakx" path="res://Scenes/RestoStage/resto_two_table_flipped.tscn" id="4_xl28e"]
+[ext_resource type="PackedScene" uid="uid://dwaqehwdpnhv" path="res://Scenes/RestoStage/resto_lucas.tscn" id="5_h7w5u"]
+[ext_resource type="PackedScene" uid="uid://dsjrcsq8utlh1" path="res://Scenes/RestoStage/resto_one_table.tscn" id="5_u135y"]
+[ext_resource type="PackedScene" uid="uid://cfi0vd6gav5dt" path="res://Scenes/RestoStage/resto_four_table.tscn" id="5_xl28e"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xlnwo"]
+vertices = PackedVector2Array(998, 18, 998, 502, 986, 502, 986, 262, 922, 18, 922, 242, 846, 262, 862, 242, 846, 382, 818, 382, 818, 262, 834, 242, 606, 262, 606, 382, 578, 382, 578, 262, 366, 262, 366, 382, 338, 382, 338, 262, 342, 242, 206, 262, 206, 510, 194, 510, 194, 26, 246, 26, 246, 242, 314, 242, 314, 202, 342, 202, 418, 242, 418, 202, 446, 202, 446, 242, 522, 242, 522, 202, 550, 202, 550, 242, 626, 242, 654, 242, 626, 202, 654, 202, 730, 242, 730, 202, 758, 202, 758, 242, 834, 202, 862, 202)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5), PackedInt32Array(5, 3, 6, 7), PackedInt32Array(6, 8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19, 20), PackedInt32Array(21, 22, 23, 24), PackedInt32Array(21, 24, 25, 26), PackedInt32Array(19, 21, 26, 27), PackedInt32Array(27, 28, 29, 20, 19), PackedInt32Array(16, 20, 30, 15), PackedInt32Array(30, 31, 32, 33), PackedInt32Array(15, 30, 33), PackedInt32Array(15, 33, 34), PackedInt32Array(34, 35, 36, 37), PackedInt32Array(15, 34, 37), PackedInt32Array(15, 37, 38, 12), PackedInt32Array(10, 12, 38, 39), PackedInt32Array(38, 40, 41, 39), PackedInt32Array(10, 39, 42), PackedInt32Array(42, 43, 44, 45), PackedInt32Array(10, 42, 45), PackedInt32Array(10, 45, 11), PackedInt32Array(7, 6, 11, 46, 47)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(184, 16, 184, 520, 216, 520, 216, 272, 328, 272, 328, 392, 376, 392, 376, 272, 568, 272, 568, 392, 616, 392, 616, 272, 808, 272, 808, 392, 856, 392, 856, 272, 976, 272, 976, 512, 1008, 512, 1008, 8, 912, 8, 912, 232, 872, 232, 872, 192, 824, 192, 824, 232, 768, 232, 768, 192, 720, 192, 720, 232, 664, 232, 664, 192, 616, 192, 616, 232, 560, 232, 560, 192, 512, 192, 512, 232, 456, 232, 456, 192, 408, 192, 408, 232, 352, 232, 352, 192, 304, 192, 304, 232, 256, 232, 256, 16)])
+
+[node name="RestoStage" type="Node2D" unique_id=1890305671]
+script = ExtResource("1_u27ii")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=154293993]
+offset_right = 1200.0
+offset_bottom = 675.0
+color = Color(0.18911523, 0.1667653, 0.23973897, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1187549726]
+offset_left = 41.0
+offset_right = 1159.0
+offset_bottom = 675.0
+texture = ExtResource("1_iw1ip")
+
+[node name="Tables" type="Node2D" parent="." unique_id=1268991452]
+
+[node name="RestoTwoTable" parent="Tables" unique_id=1277135321 instance=ExtResource("2_u27ii")]
+position = Vector2(136, 160)
+table_number = 24
+
+[node name="RestoTwoTable2" parent="Tables" unique_id=43733941 instance=ExtResource("2_u27ii")]
+position = Vector2(136, 384)
+table_number = 25
+
+[node name="RestoTwoTableFlipped" parent="Tables" unique_id=870547799 instance=ExtResource("4_xl28e")]
+position = Vector2(1056, 168)
+table_number = 29
+
+[node name="RestoTwoTableFlipped2" parent="Tables" unique_id=658041472 instance=ExtResource("4_xl28e")]
+position = Vector2(1056, 392)
+table_number = 30
+
+[node name="RestoOneTable" parent="Tables" unique_id=978726410 instance=ExtResource("5_u135y")]
+position = Vector2(328, 104)
+table_number = 18
+
+[node name="RestoOneTable2" parent="Tables" unique_id=1098031736 instance=ExtResource("5_u135y")]
+position = Vector2(432, 104)
+table_number = 19
+
+[node name="RestoOneTable3" parent="Tables" unique_id=4902562 instance=ExtResource("5_u135y")]
+position = Vector2(536, 104)
+table_number = 20
+
+[node name="RestoOneTable4" parent="Tables" unique_id=326188799 instance=ExtResource("5_u135y")]
+position = Vector2(640, 104)
+table_number = 21
+
+[node name="RestoOneTable5" parent="Tables" unique_id=1702490387 instance=ExtResource("5_u135y")]
+position = Vector2(744, 104)
+table_number = 22
+
+[node name="RestoOneTable6" parent="Tables" unique_id=10454894 instance=ExtResource("5_u135y")]
+position = Vector2(848, 104)
+table_number = 23
+
+[node name="RestoFourTable" parent="Tables" unique_id=1540804135 instance=ExtResource("5_xl28e")]
+position = Vector2(352, 408)
+table_number = 26
+
+[node name="RestoFourTable2" parent="Tables" unique_id=2050563997 instance=ExtResource("5_xl28e")]
+position = Vector2(592, 408)
+table_number = 27
+
+[node name="RestoFourTable3" parent="Tables" unique_id=1142251549 instance=ExtResource("5_xl28e")]
+position = Vector2(832, 408)
+table_number = 28
+
+[node name="RestoLucas" parent="." unique_id=484434500 instance=ExtResource("5_h7w5u")]
+position = Vector2(224, 144)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=801063196]
+navigation_polygon = SubResource("NavigationPolygon_xlnwo")

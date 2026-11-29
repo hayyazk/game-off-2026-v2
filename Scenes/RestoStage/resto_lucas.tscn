@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dwaqehwdpnhv"]
+
+[ext_resource type="Texture2D" uid="uid://degus28qak0uo" path="res://Textures/Resto/lucas.png" id="1_e52p3"]
+[ext_resource type="Script" uid="uid://cduh2y061xiq3" path="res://Scripts/RestoStage/resto_lucas.gd" id="1_xpcai"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xlnwo"]
+size = Vector2(40, 140)
+
+[node name="RestoLucas" type="CharacterBody2D" unique_id=484434500]
+script = ExtResource("1_xpcai")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1074878750]
+position = Vector2(-1.5, -67)
+texture = ExtResource("1_e52p3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=187241554]
+position = Vector2(-1.5, -67)
+shape = SubResource("RectangleShape2D_xlnwo")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1096368939]

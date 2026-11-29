@@ -1,7 +1,5 @@
 extends Node2D
 
-# TODO: LUCY
-
 @onready var dialogue_ui = $OrderDialogueUI
 @onready var tablet = $CanvasLayer/Tablet
 @onready var table_scene = $TableScene
