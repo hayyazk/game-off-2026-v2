@@ -9,6 +9,7 @@ signal arrived_at_table()
 
 var _target_pos: Vector2
 var _is_moving: bool = false
+var _has_arrived : bool = false
 
 func _ready():
 	nav_agent.target_reached.connect(_on_target_reached)
@@ -32,9 +33,14 @@ func start_moving(target_pos : Vector2):
 	_target_pos = target_pos
 	_is_moving = true
 	nav_agent.target_position = target_pos
+	_has_arrived = false
 
 func finish_moving():
+	if _has_arrived:
+		return
+		
 	_is_moving = false
+	_has_arrived = true
 	velocity = Vector2.ZERO
 	move_and_slide()
 	arrived_at_table.emit()
