@@ -3,17 +3,21 @@ extends Node2D
 @onready var one_table = $OneTable
 @onready var two_table = $TwoTable
 @onready var four_table = $FourTable
+@onready var one_table_label = $OneTable/Label
+@onready var two_table_label = $TwoTable/Label
+@onready var four_table_label = $FourTable/Label
 @onready var black_rect = $ColorRect
 
 @onready var cust_n_mapping = {
-	1: {"scene": one_table, "pos_ids": [0]},
-	2: {"scene": two_table, "pos_ids": [0, 2]},
-	4: {"scene": four_table, "pos_ids": [0, 1, 1, 2]}
+	1: {"scene": one_table, "pos_ids": [0], "label": one_table_label},
+	2: {"scene": two_table, "pos_ids": [0, 2], "label": two_table_label},
+	4: {"scene": four_table, "pos_ids": [0, 1, 1, 2], "label": four_table_label}
 }
 
 var current_n : int
 
-func show_table_scene(n : int):
+func show_table_scene(n : int, table_n : int = 0):
+	cust_n_mapping[n]["label"].text = str(table_n)
 	cust_n_mapping[n]["scene"].show()
 	current_n = n
 

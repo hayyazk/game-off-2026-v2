@@ -1,6 +1,6 @@
 extends Node2D
 
-signal sent_to_kitchen(correct_order, sent_order, correct_table_n, sent_table_n)
+signal sent_to_kitchen(lucy_convo, correct_order, sent_order, correct_table_n, sent_table_n)
 
 @onready var dialogue_ui = $OrderDialogueUI
 @onready var tablet = $CanvasLayer/Tablet
@@ -34,6 +34,7 @@ func _ready():
 func _on_order_sent(table_num : int, order : Dictionary[String, int]):
 	await get_tree().create_timer(0.2).timeout
 	sent_to_kitchen.emit(
+		current_lucy_convo,
 		current_order,
 		order,
 		table_number,
@@ -57,7 +58,7 @@ func _on_ready_pressed():
 	ready_button.hide()
 
 func generate_orders(n_customers : int):
-	table_scene.show_table_scene(n_customers)
+	table_scene.show_table_scene(n_customers, table_number)
 	pos_ids = table_scene.get_pos_ids()
 	
 	var order_lists : Array[Array] = []
@@ -160,7 +161,6 @@ var lucy_sequence_done : bool = true
 func _on_with_lucy():
 	dialogue_ui.hide()
 	lucy_dialogue_ui.show()
-	start_lucy_sequence()
 
 func start_lucy_sequence():
 	lucy_sequence_done = false
@@ -187,7 +187,6 @@ func progress_lucy_sequence():
 	if current_lucy_convo_id < lucy_dialogue_ui.get_convo_len(current_lucy_convo) - 1:
 		current_lucy_convo_id += 1
 	else:
-		print("excuse me? ", current_lucy_convo_id, " ", current_lucy_convo)
 		lucy_sequence_done = true
 		current_lucy_convo += 1
 		current_lucy_convo_id = 0

@@ -4,3 +4,11 @@
 
 [node name="Main" type="Node2D" unique_id=1595790890]
 script = ExtResource("1_bo1nx")
+
+[node name="Transition" type="ColorRect" parent="." unique_id=695235013]
+modulate = Color(1, 1, 1, 0)
+z_index = 12
+offset_right = 1200.0
+offset_bottom = 675.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

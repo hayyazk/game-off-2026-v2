@@ -1,15 +1,46 @@
 extends Node2D
 
+@onready var transition = $Transition
+
 var resto_stage_scene = preload("uid://t2slgguumjgc")
 var order_stage_scene = preload("uid://c0jnega14lety")
 
+var order_results : Array = []
+var lucy_convos : int = 0
+
 func _ready():
+	transition.modulate.a = 1.0
+	var inst = resto_stage_scene.instantiate()
+	add_child(inst)
+	move_child(inst, 0)
+	inst.start_order_stage.connect(_on_start_order_stage)
+	await do_transition(0.0)
+
+func _on_start_order_stage(table_n : int, cust_n : int):
+	transition.modulate.a = 1.0
+	var inst = order_stage_scene.instantiate()
+	add_child(inst)
+	inst.table_number = table_n
+	inst.current_lucy_convo = lucy_convos
+	inst.generate_orders(cust_n)
+	inst.sent_to_kitchen.connect(_on_sent_to_kitchen)
+	await do_transition(0.0)
+
+func _on_sent_to_kitchen(lucy_convo, correct_order, sent_order, correct_table_n, sent_table_n):
+	transition.modulate.a = 1.0
+	order_results.append({
+		"correct_order": correct_order,
+		"sent_order": sent_order,
+		"correct_table_n": correct_table_n,
+		"sent_table_n": sent_table_n
+	})
+	lucy_convos = lucy_convo
 	var inst = resto_stage_scene.instantiate()
 	add_child(inst)
 	inst.start_order_stage.connect(_on_start_order_stage)
+	await do_transition(0.0)
 
-func _on_start_order_stage(table_n : int, cust_n : int):
-	var inst = order_stage_scene.instantiate()
-	add_child(inst)
-	inst.generate_orders(cust_n)
-	inst.table_number = table_n
+func do_transition(target_value : float):
+	var tween = create_tween()
+	tween.tween_property(transition, "modulate:a", target_value, 1.0)
+	await tween.finished
