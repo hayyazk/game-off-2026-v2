@@ -25,8 +25,6 @@ func _ready():
 	
 	table_number_label.text = str(table_number)
 	
-	make_filled()
-
 func make_filled():
 	state = TableState.FILLED
 	balloon.hide()

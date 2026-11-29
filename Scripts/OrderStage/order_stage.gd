@@ -1,5 +1,7 @@
 extends Node2D
 
+signal sent_to_kitchen(correct_order, sent_order, correct_table_n, sent_table_n)
+
 @onready var dialogue_ui = $OrderDialogueUI
 @onready var tablet = $CanvasLayer/Tablet
 @onready var table_scene = $TableScene
@@ -23,13 +25,21 @@ func _ready():
 	tablet.tablet_visible = false
 	tablet.tablet_active = true
 	
+	tablet.order_sent.connect(_on_order_sent)
 	dialogue_ui.progress_dialogue.connect(continue_sequence)
 	ready_button.pressed.connect(_on_ready_pressed)
 	lucy_scene.with_lucy.connect(_on_with_lucy)
 	lucy_dialogue_ui.progress_lucy_dialogue.connect(continue_lucy_sequence)
-	
-	generate_orders()
-	print(current_order)
+
+func _on_order_sent(table_num : int, order : Dictionary[String, int]):
+	await get_tree().create_timer(0.2).timeout
+	sent_to_kitchen.emit(
+		current_order,
+		order,
+		table_number,
+		table_num
+	)
+	queue_free()
 
 func _input(event):
 	if event.is_action_pressed("ToggleTablet") and tablet_hint.visible:
@@ -46,8 +56,7 @@ func _on_ready_pressed():
 	start_ordering_sequence()
 	ready_button.hide()
 
-func generate_orders():
-	var n_customers = [1, 2, 4].pick_random()
+func generate_orders(n_customers : int):
 	table_scene.show_table_scene(n_customers)
 	pos_ids = table_scene.get_pos_ids()
 	
@@ -128,9 +137,6 @@ func continue_sequence():
 		#table_scene.hide_table_scene()
 		table_scene.unhighlight_customers()
 		
-		# FOR TESTING DELETE LATER
-		ready_button.show()
-
 func progress_order_sequence():
 	if current_item_id < len(current_order[current_order_id]) - 1:
 		current_item_id += 1

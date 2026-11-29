@@ -1,5 +1,7 @@
 extends Node2D
 
+signal start_order_stage(table_n : int, cust_n : int)
+
 @onready var tables = $Tables
 @onready var lucas = $RestoLucas
 
@@ -10,6 +12,7 @@ func _ready():
 	lucas.arrived_at_table.connect(_on_arrived_at_table)
 	for child in tables.get_children():
 		child.want_order.connect(_on_want_order)
+	spawn_customers()
 
 func _on_want_order(table_n: int, cust_n: int, lucas_pos : Vector2):
 	chosen_cust_n = cust_n
@@ -17,4 +20,14 @@ func _on_want_order(table_n: int, cust_n: int, lucas_pos : Vector2):
 	lucas.start_moving(lucas_pos)
 
 func _on_arrived_at_table():
-	print("Go to order stage")
+	await get_tree().create_timer(0.2).timeout
+	start_order_stage.emit(chosen_table_n, chosen_cust_n)
+	queue_free()
+
+func spawn_customers():
+	var spawned : bool = false
+	while not spawned:
+		for child in tables.get_children():
+			if randf() < 0.2:
+				spawned = true
+				child.make_filled()
