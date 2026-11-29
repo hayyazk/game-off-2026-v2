@@ -1,6 +1,6 @@
 extends Node2D
 
-signal sent_to_kitchen(lucy_convo, correct_order, sent_order, correct_table_n, sent_table_n)
+signal sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correct_table_n, sent_table_n)
 
 @onready var dialogue_ui = $OrderDialogueUI
 @onready var tablet = $CanvasLayer/Tablet
@@ -11,8 +11,8 @@ signal sent_to_kitchen(lucy_convo, correct_order, sent_order, correct_table_n, s
 @onready var tablet_hint = $CanvasLayer/Label
 @onready var focus_hint = $Label2
 @onready var lucy_dialogue_ui = $LucyDialogueUI
+@onready var patience_indicator = $CanvasLayer/PatienceIndicator
 
-var patience : float = 100.0
 var current_order = []
 var pos_ids = []
 
@@ -35,6 +35,7 @@ func _on_order_sent(table_num : int, order : Dictionary[String, int]):
 	await get_tree().create_timer(0.2).timeout
 	sent_to_kitchen.emit(
 		current_lucy_convo,
+		patience_indicator.patience_value,
 		current_order,
 		order,
 		table_number,

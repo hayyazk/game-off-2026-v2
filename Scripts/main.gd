@@ -26,14 +26,16 @@ func _on_start_order_stage(table_n : int, cust_n : int):
 	inst.sent_to_kitchen.connect(_on_sent_to_kitchen)
 	await do_transition(0.0)
 
-func _on_sent_to_kitchen(lucy_convo, correct_order, sent_order, correct_table_n, sent_table_n):
+func _on_sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correct_table_n, sent_table_n):
 	transition.modulate.a = 1.0
 	order_results.append({
+		"patience": patience,
 		"correct_order": correct_order,
 		"sent_order": sent_order,
 		"correct_table_n": correct_table_n,
 		"sent_table_n": sent_table_n
 	})
+	print(order_results)
 	lucy_convos = lucy_convo
 	var inst = resto_stage_scene.instantiate()
 	add_child(inst)

@@ -7,6 +7,8 @@ signal progress_dialogue
 @onready var choice_container = $ChoiceContainer
 @onready var lucas_box = $LucasBox
 
+@export var patience_indicator : Control
+
 var next_lines : Array[DialogueBit]
 var current_pos_id : int 
 var dialogue_finished : bool = true
@@ -88,8 +90,9 @@ func finish_sequence():
 	
 func _on_choice_pressed(order_choice_bit : OrderChoiceDialogue):
 	is_in_choice = false
-	var raw : float = get_parent().patience + float(order_choice_bit.outcome)
-	get_parent().patience = clampf(raw, 0, 100)
+	#var raw : float = get_parent().patience + float(order_choice_bit.outcome)
+	#get_parent().patience = clampf(raw, 0, 100)
+	patience_indicator.adjust_patience(float(order_choice_bit.outcome))
 	next_lines = order_choice_bit.next_lines
 	_on_progress_dialogue()
 

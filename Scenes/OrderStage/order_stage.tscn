@@ -9,18 +9,21 @@
 [ext_resource type="LabelSettings" uid="uid://cautakvpmcvxh" path="res://Resources/LabelSettings/hint_label.tres" id="7_lvcwn"]
 [ext_resource type="PackedScene" uid="uid://bnlj3ajesqbya" path="res://Scenes/OrderStage/focus_bar.tscn" id="7_x0xej"]
 [ext_resource type="PackedScene" uid="uid://bpo3ex2pkdnls" path="res://Scenes/Dialogue/choice_box.tscn" id="8_f6ado"]
+[ext_resource type="PackedScene" uid="uid://bjrgg1pcgmtce" path="res://Scenes/OrderStage/patience_indicator.tscn" id="8_uk1yc"]
 
 [node name="OrderStage" type="Node2D" unique_id=416478241]
 script = ExtResource("1_e8v7b")
 
 [node name="TableScene" parent="." unique_id=1410492904 instance=ExtResource("2_htvk0")]
 
-[node name="LucyScene" parent="." unique_id=1525859268 node_paths=PackedStringArray("focus_bar") instance=ExtResource("3_x0xej")]
+[node name="LucyScene" parent="." unique_id=1525859268 node_paths=PackedStringArray("focus_bar", "patience_indicator") instance=ExtResource("3_x0xej")]
 visible = false
 modulate = Color(1, 1, 1, 0)
 focus_bar = NodePath("../FocusBar")
+patience_indicator = NodePath("../CanvasLayer/PatienceIndicator")
 
-[node name="OrderDialogueUI" parent="." unique_id=990099389 instance=ExtResource("4_pxsle")]
+[node name="OrderDialogueUI" parent="." unique_id=990099389 node_paths=PackedStringArray("patience_indicator") instance=ExtResource("4_pxsle")]
+patience_indicator = NodePath("../CanvasLayer/PatienceIndicator")
 
 [node name="LucyDialogueUI" parent="." unique_id=615615410 node_paths=PackedStringArray("order_stage") instance=ExtResource("5_f6ado")]
 visible = false
@@ -47,6 +50,8 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Press [X] to Toggle Tablet"
 label_settings = ExtResource("7_lvcwn")
+
+[node name="PatienceIndicator" parent="CanvasLayer" unique_id=2109752638 instance=ExtResource("8_uk1yc")]
 
 [node name="FocusBar" parent="." unique_id=2027951504 instance=ExtResource("7_x0xej")]
 z_index = 10

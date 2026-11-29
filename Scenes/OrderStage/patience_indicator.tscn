@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bjrgg1pcgmtce"]
+
+[ext_resource type="Script" uid="uid://bhagm0pm8v6un" path="res://Scripts/OrderStage/patience_indicator.gd" id="1_ch2uc"]
+[ext_resource type="Texture2D" uid="uid://ceq0u88cwjvm3" path="res://icon.svg" id="1_ntccq"]
+[ext_resource type="LabelSettings" uid="uid://c38cpmjckl3hy" path="res://Resources/LabelSettings/lucas_dialogue.tres" id="2_ch2uc"]
+
+[node name="PatienceIndicator" type="Control" unique_id=2109752638]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("1_ch2uc")
+
+[node name="PatienceTexture" type="TextureRect" parent="." unique_id=1056301434]
+layout_mode = 0
+offset_left = 1088.0
+offset_top = 32.0
+offset_right = 1216.0
+offset_bottom = 160.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ntccq")
+
+[node name="PatienceLabel" type="Label" parent="." unique_id=1632139064]
+layout_mode = 0
+offset_left = 1024.0
+offset_top = 48.0
+offset_right = 1080.0
+offset_bottom = 79.0
+text = "100%"
+label_settings = ExtResource("2_ch2uc")
+horizontal_alignment = 2
