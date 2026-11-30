@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://umxm6vpn07pw"]
 
-[ext_resource type="Texture2D" uid="uid://8jls0yqumw1w" path="res://Textures/CG/intro.png" id="1_28flt"]
+[ext_resource type="Texture2D" uid="uid://8jls0yqumw1w" path="res://Textures/BG/intro.png" id="1_28flt"]
 [ext_resource type="Script" uid="uid://cxms0iaswbrhq" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
 [ext_resource type="FontFile" uid="uid://c617ve04bw1g3" path="res://Resources/Fonts/Asimovian-Regular.ttf" id="2_1ehe0"]
 [ext_resource type="FontFile" uid="uid://c1mow2vas0l2y" path="res://Resources/Fonts/Basic-Regular.ttf" id="3_ce3w2"]
@@ -106,4 +106,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_xlnwo")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_n45e2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_opfnp")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cp0ys")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xlnwo")
 text = "START"

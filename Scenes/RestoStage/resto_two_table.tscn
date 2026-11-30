@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b7fam0efr1rrh"]
 
 [ext_resource type="Script" uid="uid://cciw78tcbidsm" path="res://Scripts/RestoStage/resto_table.gd" id="1_hocy7"]
-[ext_resource type="Texture2D" uid="uid://ru6e5pxlt08t" path="res://Textures/Resto/table_2_empty.png" id="1_llrit"]
-[ext_resource type="Texture2D" uid="uid://dwgfg7aand2mb" path="res://Textures/Resto/table_2_filled.png" id="3_mpywc"]
-[ext_resource type="Texture2D" uid="uid://ceq0u88cwjvm3" path="res://icon.svg" id="3_oiiym"]
+[ext_resource type="Texture2D" uid="uid://bpc8n2dooafy6" path="res://Textures/Resto/table_2_empty.png" id="1_llrit"]
+[ext_resource type="Texture2D" uid="uid://irex53b8yr60" path="res://Textures/Resto/table_2_filled.png" id="3_mpywc"]
 [ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="4_dh4vx"]
+[ext_resource type="Texture2D" uid="uid://cw501imu3vpe2" path="res://Textures/Resto/want_order.png" id="5_dh4vx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gagyo"]
 bg_color = Color(0.124175556, 0.13098222, 0.20143634, 1)
@@ -22,14 +22,15 @@ font_color = Color(0.9167791, 0.9376333, 0.982251, 1)
 size = Vector2(80, 220)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vhtd1"]
-size = Vector2(60, 60)
+size = Vector2(60, 100)
 
 [node name="RestoTwoTable" type="Node2D" unique_id=1277135321]
 script = ExtResource("1_hocy7")
 empty_texture = ExtResource("1_llrit")
 filled_texture = ExtResource("3_mpywc")
 n_customers = 2
-order_wait_time = 3.0
+order_min_wait_time = 2.0
+order_max_wait_time = 4.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1958975012]
 texture = ExtResource("1_llrit")
@@ -55,11 +56,10 @@ position = Vector2(72, 32)
 
 [node name="Balloon" type="Area2D" parent="." unique_id=1973756671]
 visible = false
-position = Vector2(0, -88)
+position = Vector2(0, -80)
 
 [node name="Sprite2D" type="Sprite2D" parent="Balloon" unique_id=577023526]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_oiiym")
+texture = ExtResource("5_dh4vx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Balloon" unique_id=216712457]
 shape = SubResource("RectangleShape2D_vhtd1")

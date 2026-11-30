@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://t2slgguumjgc"]
 
-[ext_resource type="Texture2D" uid="uid://c2vgwv0yon5t5" path="res://Textures/Resto/background.png" id="1_iw1ip"]
+[ext_resource type="Texture2D" uid="uid://2edikuvrrcol" path="res://Textures/Resto/background.png" id="1_iw1ip"]
 [ext_resource type="Script" uid="uid://ck8f76cxxrtew" path="res://Scripts/RestoStage/resto_stage.gd" id="1_u27ii"]
 [ext_resource type="PackedScene" uid="uid://b7fam0efr1rrh" path="res://Scenes/RestoStage/resto_two_table.tscn" id="2_u27ii"]
 [ext_resource type="PackedScene" uid="uid://c7fu3ne5spakx" path="res://Scenes/RestoStage/resto_two_table_flipped.tscn" id="4_xl28e"]
 [ext_resource type="PackedScene" uid="uid://dwaqehwdpnhv" path="res://Scenes/RestoStage/resto_lucas.tscn" id="5_h7w5u"]
 [ext_resource type="PackedScene" uid="uid://dsjrcsq8utlh1" path="res://Scenes/RestoStage/resto_one_table.tscn" id="5_u135y"]
 [ext_resource type="PackedScene" uid="uid://cfi0vd6gav5dt" path="res://Scenes/RestoStage/resto_four_table.tscn" id="5_xl28e"]
+[ext_resource type="Texture2D" uid="uid://5yfp2cdnkx5h" path="res://Textures/Resto/table_1_left_empty.png" id="6_bqjiw"]
+[ext_resource type="Texture2D" uid="uid://cgwxslhoi7co" path="res://Textures/Resto/table_1_left_filled.png" id="7_3fko2"]
+[ext_resource type="Texture2D" uid="uid://d0rqk47mul4x6" path="res://Textures/Resto/table_1_right_empty.png" id="8_2poug"]
+[ext_resource type="Texture2D" uid="uid://c5hnqi4yu3pgj" path="res://Textures/Resto/table_1_right_filled.png" id="9_kehwo"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xlnwo"]
 vertices = PackedVector2Array(998, 18, 998, 502, 986, 502, 986, 262, 922, 18, 922, 242, 846, 262, 862, 242, 846, 382, 818, 382, 818, 262, 834, 242, 606, 262, 606, 382, 578, 382, 578, 262, 366, 262, 366, 382, 338, 382, 338, 262, 342, 242, 206, 262, 206, 510, 194, 510, 194, 26, 246, 26, 246, 242, 314, 242, 314, 202, 342, 202, 418, 242, 418, 202, 446, 202, 446, 242, 522, 242, 522, 202, 550, 202, 550, 242, 626, 242, 654, 242, 626, 202, 654, 202, 730, 242, 730, 202, 758, 202, 758, 242, 834, 202, 862, 202)
@@ -22,8 +26,7 @@ offset_bottom = 675.0
 color = Color(0.18911523, 0.1667653, 0.23973897, 1)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1187549726]
-offset_left = 41.0
-offset_right = 1159.0
+offset_right = 1200.0
 offset_bottom = 675.0
 texture = ExtResource("1_iw1ip")
 
@@ -47,6 +50,8 @@ table_number = 30
 
 [node name="RestoOneTable" parent="Tables" unique_id=978726410 instance=ExtResource("5_u135y")]
 position = Vector2(328, 104)
+empty_texture = ExtResource("6_bqjiw")
+filled_texture = ExtResource("7_3fko2")
 table_number = 18
 
 [node name="RestoOneTable2" parent="Tables" unique_id=1098031736 instance=ExtResource("5_u135y")]
@@ -67,6 +72,8 @@ table_number = 22
 
 [node name="RestoOneTable6" parent="Tables" unique_id=10454894 instance=ExtResource("5_u135y")]
 position = Vector2(848, 104)
+empty_texture = ExtResource("8_2poug")
+filled_texture = ExtResource("9_kehwo")
 table_number = 23
 
 [node name="RestoFourTable" parent="Tables" unique_id=1540804135 instance=ExtResource("5_xl28e")]

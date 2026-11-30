@@ -5,12 +5,23 @@ signal cutscene_finished(cutscene : String)
 @export var cutscene_name : String
 
 @onready var cutscene_dialogue_ui = $CutsceneDialogueUI
+@onready var skip_button = $SkipButton
 
 var current_bit_id : int = 0
 var sequence_done : bool = true
 
 func _ready():
+	skip_button.disabled = true
+	await get_tree().create_timer(1.0).timeout
+	skip_button.disabled = false
+	
+	skip_button.pressed.connect(_on_skip)
 	cutscene_dialogue_ui.progress_cutscene_dialogue.connect(continue_sequence)
+
+func _on_skip():
+	cutscene_dialogue_ui.hide_dialogue()
+	cutscene_finished.emit(cutscene_name)
+	queue_free()
 
 func start_sequence():
 	sequence_done = false

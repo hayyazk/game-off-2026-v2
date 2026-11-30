@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://c7fu3ne5spakx"]
 
 [ext_resource type="Script" uid="uid://cciw78tcbidsm" path="res://Scripts/RestoStage/resto_table.gd" id="1_tt78r"]
-[ext_resource type="Texture2D" uid="uid://ru6e5pxlt08t" path="res://Textures/Resto/table_2_empty.png" id="2_0sll0"]
-[ext_resource type="Texture2D" uid="uid://dwgfg7aand2mb" path="res://Textures/Resto/table_2_filled.png" id="3_pmf4c"]
+[ext_resource type="Texture2D" uid="uid://bpc8n2dooafy6" path="res://Textures/Resto/table_2_empty.png" id="2_0sll0"]
+[ext_resource type="Texture2D" uid="uid://irex53b8yr60" path="res://Textures/Resto/table_2_filled.png" id="3_pmf4c"]
 [ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="4_tt78r"]
-[ext_resource type="Texture2D" uid="uid://ceq0u88cwjvm3" path="res://icon.svg" id="5_fm722"]
+[ext_resource type="Texture2D" uid="uid://cw501imu3vpe2" path="res://Textures/Resto/want_order.png" id="5_tt78r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gagyo"]
 bg_color = Color(0.124175556, 0.13098222, 0.20143634, 1)
@@ -21,15 +21,16 @@ font_color = Color(0.9167791, 0.9376333, 0.982251, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xlnwo"]
 size = Vector2(80, 220)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhtd1"]
-size = Vector2(60, 60)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0sll0"]
+size = Vector2(60, 100)
 
 [node name="RestoTwoTableFlipped" type="Node2D" unique_id=1277135321]
 script = ExtResource("1_tt78r")
 empty_texture = ExtResource("2_0sll0")
 filled_texture = ExtResource("3_pmf4c")
 n_customers = 2
-order_wait_time = 3.0
+order_min_wait_time = 2.0
+order_max_wait_time = 4.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1958975012]
 texture = ExtResource("2_0sll0")
@@ -53,13 +54,12 @@ shape = SubResource("RectangleShape2D_xlnwo")
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1450567388]
 position = Vector2(-72, 32)
 
-[node name="Balloon" type="Area2D" parent="." unique_id=1973756671]
+[node name="Balloon" type="Area2D" parent="." unique_id=282071767]
 visible = false
-position = Vector2(0, -88)
+position = Vector2(0, -80)
 
-[node name="Sprite2D" type="Sprite2D" parent="Balloon" unique_id=577023526]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("5_fm722")
+[node name="Sprite2D" type="Sprite2D" parent="Balloon" unique_id=1335891309]
+texture = ExtResource("5_tt78r")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Balloon" unique_id=216712457]
-shape = SubResource("RectangleShape2D_vhtd1")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Balloon" unique_id=2048986086]
+shape = SubResource("RectangleShape2D_0sll0")

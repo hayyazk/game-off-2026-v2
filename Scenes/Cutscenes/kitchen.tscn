@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://cb0aw61sghsls" path="res://Textures/BG/kitchen.png" id="2_4kau4"]
 [ext_resource type="PackedScene" uid="uid://cfoct51n8tudh" path="res://Scenes/Cutscenes/cutscene_dialogue_ui.tscn" id="3_1hkus"]
 [ext_resource type="Texture2D" uid="uid://xcev85btryhd" path="res://Textures/OtherCharacters/manager.png" id="3_bpqsk"]
+[ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="5_1hkus"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bpqsk"]
 
 [node name="Kitchen" type="Node2D" unique_id=253496980]
 script = ExtResource("1_vywtl")
@@ -24,3 +27,17 @@ position = Vector2(600, 1000)
 texture = ExtResource("3_bpqsk")
 
 [node name="CutsceneDialogueUI" parent="." unique_id=1358807018 instance=ExtResource("3_1hkus")]
+
+[node name="SkipButton" type="Button" parent="." unique_id=942432416]
+offset_left = 1097.0
+offset_top = 620.0
+offset_right = 1176.0
+offset_bottom = 654.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("5_1hkus")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bpqsk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bpqsk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bpqsk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_bpqsk")
+text = "Skip >>"
