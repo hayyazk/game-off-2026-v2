@@ -2,8 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://dv5rcvvxf7r5t" path="res://Scenes/Dialogue/lucas_box.tscn" id="1_mttlc"]
 [ext_resource type="Script" uid="uid://k7oubxaeyuve" path="res://Scripts/Cutscenes/cutscene_dialogue_ui.gd" id="1_oiqds"]
+[ext_resource type="Script" uid="uid://qy2kmo3rmb55" path="res://Dialogue/DialoguePools/cutscene_dialogue_pool.gd" id="2_4yise"]
+[ext_resource type="PackedScene" uid="uid://cwfcwmxks1bnq" path="res://Scenes/Dialogue/choice_container.tscn" id="4_fvjch"]
 
 [node name="CutsceneDialogueUI" type="CanvasLayer" unique_id=1358807018]
 script = ExtResource("1_oiqds")
 
+[node name="CutsceneDialoguePool" type="Node2D" parent="." unique_id=1940990433]
+script = ExtResource("2_4yise")
+
 [node name="LucasBox" parent="." unique_id=2039936529 instance=ExtResource("1_mttlc")]
+visible = false
+
+[node name="ChoiceContainer" parent="." unique_id=1626094262 instance=ExtResource("4_fvjch")]

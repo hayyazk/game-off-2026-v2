@@ -3,6 +3,7 @@ extends Node2D
 @onready var transition = $Transition
 @onready var main_menu = $MainMenu
 
+var intro_cutscene = preload("uid://dp0hlcrqkf2w5")
 var resto_stage_scene = preload("uid://t2slgguumjgc")
 var order_stage_scene = preload("uid://c0jnega14lety")
 
@@ -15,13 +16,21 @@ func _ready():
 	await do_transition(0.0)
 
 func _on_start_game_pressed():
-	transition.modulate.a = 1.0
 	main_menu.hide()
-	var inst = resto_stage_scene.instantiate()
+	var inst = intro_cutscene.instantiate()
 	add_child(inst)
 	move_child(inst, 0)
-	inst.start_order_stage.connect(_on_start_order_stage)
-	await do_transition(0.0)
+	inst.cutscene_finished.connect(_on_cutscene_finished)
+	inst.start_sequence()
+
+func _on_cutscene_finished(cutscene_name : String):
+	if cutscene_name == "intro":
+		print("Intro done!")
+		transition.modulate.a = 1.0
+		var inst = resto_stage_scene.instantiate()
+		add_child(inst)
+		inst.start_order_stage.connect(_on_start_order_stage)
+		await do_transition(0.0)
 
 func _on_start_order_stage(table_n : int, cust_n : int):
 	transition.modulate.a = 1.0
