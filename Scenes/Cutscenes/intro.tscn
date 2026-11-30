@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dp0hlcrqkf2w5"]
 
-[ext_resource type="Texture2D" uid="uid://8jls0yqumw1w" path="res://Textures/CG/intro.png" id="1_jqxjc"]
+[ext_resource type="Texture2D" uid="uid://8jls0yqumw1w" path="res://Textures/BG/intro.png" id="1_jqxjc"]
 [ext_resource type="Script" uid="uid://ubjmfm15g0gf" path="res://Scripts/Cutscenes/cutscene.gd" id="1_y6v41"]
 [ext_resource type="PackedScene" uid="uid://cfoct51n8tudh" path="res://Scenes/Cutscenes/cutscene_dialogue_ui.tscn" id="2_ketci"]
 

@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://ca7qj5ncbar0f"]
+
+[ext_resource type="Script" uid="uid://d0u4g5hjw45p2" path="res://Scripts/pause_menu.gd" id="1_1och7"]
+[ext_resource type="FontFile" uid="uid://c617ve04bw1g3" path="res://Resources/Fonts/Asimovian-Regular.ttf" id="1_k0w1u"]
+[ext_resource type="FontFile" uid="uid://c1mow2vas0l2y" path="res://Resources/Fonts/Basic-Regular.ttf" id="2_1och7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bpi0q"]
+line_spacing = -10.0
+font = ExtResource("1_k0w1u")
+font_size = 80
+font_color = Color(0.86082, 0.99999994, 0.97676545, 1)
+outline_size = 5
+shadow_size = 20
+shadow_color = Color(0.93333334, 0.10980392, 0.34901962, 0.2627451)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmyb1"]
+bg_color = Color(0.21624008, 0.21700254, 0.34591174, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.21568628, 0.21568628, 0.34509805, 0.79607844)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myy0f"]
+bg_color = Color(0.18263692, 0.19012061, 0.2759251, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.18431373, 0.1882353, 0.27450982, 0.79607844)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sjs17"]
+bg_color = Color(0.18263692, 0.19012061, 0.2759251, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.18431373, 0.1882353, 0.27450982, 0.79607844)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u8tnp"]
+bg_color = Color(0.18263692, 0.19012061, 0.2759251, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.18431373, 0.1882353, 0.27450982, 0.79607844)
+shadow_size = 15
+
+[node name="PauseMenu" type="Control" unique_id=176578251]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_1och7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1976370386]
+layout_mode = 0
+offset_right = 1200.0
+offset_bottom = 675.0
+color = Color(0, 0, 0, 0.6392157)
+
+[node name="Control" type="Control" parent="." unique_id=1599816274]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1878049802]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 78.0
+offset_right = 364.0
+offset_bottom = 289.0
+text = "Self
+Serving"
+label_settings = SubResource("LabelSettings_bpi0q")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=1249954840]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 404.0
+offset_right = 322.0
+offset_bottom = 455.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_outline_color = Color(0.8980392, 0.8980392, 0.8980392, 0.44705883)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_1och7")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_vmyb1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_myy0f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sjs17")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_u8tnp")
+text = "RESUME"

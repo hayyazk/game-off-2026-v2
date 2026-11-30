@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b20nmyvf2u5tj"]
+
+[ext_resource type="Script" uid="uid://ubjmfm15g0gf" path="res://Scripts/Cutscenes/cutscene.gd" id="1_vywtl"]
+[ext_resource type="Texture2D" uid="uid://cb0aw61sghsls" path="res://Textures/BG/kitchen.png" id="2_4kau4"]
+[ext_resource type="PackedScene" uid="uid://cfoct51n8tudh" path="res://Scenes/Cutscenes/cutscene_dialogue_ui.tscn" id="3_1hkus"]
+[ext_resource type="Texture2D" uid="uid://xcev85btryhd" path="res://Textures/OtherCharacters/manager.png" id="3_bpqsk"]
+
+[node name="Kitchen" type="Node2D" unique_id=253496980]
+script = ExtResource("1_vywtl")
+cutscene_name = "kitchen"
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1992112234]
+position = Vector2(600, 337.5)
+texture = ExtResource("2_4kau4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1207177871]
+offset_right = 1200.0
+offset_bottom = 675.0
+mouse_filter = 2
+color = Color(0.032531645, 0.023119023, 0.13884252, 0.4392157)
+
+[node name="Manager" type="Sprite2D" parent="." unique_id=1388034513]
+position = Vector2(600, 1000)
+texture = ExtResource("3_bpqsk")
+
+[node name="CutsceneDialogueUI" parent="." unique_id=1358807018 instance=ExtResource("3_1hkus")]

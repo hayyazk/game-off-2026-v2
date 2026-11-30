@@ -4,6 +4,9 @@ extends Node2D
 @onready var main_menu = $MainMenu
 
 var intro_cutscene = preload("uid://dp0hlcrqkf2w5")
+var kitchen_cutscene = preload("uid://b20nmyvf2u5tj")
+var shelves_cutscene = preload("uid://7i0vyjqjtxnu")
+
 var resto_stage_scene = preload("uid://t2slgguumjgc")
 var order_stage_scene = preload("uid://c0jnega14lety")
 
@@ -25,10 +28,28 @@ func _on_start_game_pressed():
 
 func _on_cutscene_finished(cutscene_name : String):
 	if cutscene_name == "intro":
-		print("Intro done!")
+		transition.modulate.a = 1.0
+		var inst = kitchen_cutscene.instantiate()
+		add_child(inst)
+		move_child(inst, 0)
+		inst.cutscene_finished.connect(_on_cutscene_finished)
+		await do_transition(0.0)
+		inst.start_sequence()
+		
+	elif cutscene_name == "kitchen":
+		transition.modulate.a = 1.0
+		var inst = shelves_cutscene.instantiate()
+		add_child(inst)
+		move_child(inst, 0)
+		inst.cutscene_finished.connect(_on_cutscene_finished)
+		await do_transition(0.0)
+		inst.start_sequence()
+	
+	elif cutscene_name == "shelves":
 		transition.modulate.a = 1.0
 		var inst = resto_stage_scene.instantiate()
 		add_child(inst)
+		move_child(inst, 0)
 		inst.start_order_stage.connect(_on_start_order_stage)
 		await do_transition(0.0)
 
@@ -36,6 +57,7 @@ func _on_start_order_stage(table_n : int, cust_n : int):
 	transition.modulate.a = 1.0
 	var inst = order_stage_scene.instantiate()
 	add_child(inst)
+	move_child(inst, 0)
 	inst.table_number = table_n
 	inst.current_lucy_convo = lucy_convos
 	inst.generate_orders(cust_n)

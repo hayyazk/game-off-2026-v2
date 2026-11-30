@@ -5,6 +5,7 @@ signal progress_cutscene_dialogue
 @onready var cutscene_dialogue_pool = $CutsceneDialoguePool
 @onready var lucas_box = $LucasBox
 @onready var choice_container = $ChoiceContainer
+@onready var customer_box = $CustomerBox
 
 var is_in_choice : bool = false
 var next_lines : Array = []
@@ -46,10 +47,14 @@ func show_dialogue(dialogue_bit : DialogueBit):
 		is_in_choice = true
 		choice_container.add_choice(dialogue_bit)
 		choice_container.show()
+	elif dialogue_bit.type == "customer":
+		customer_box.text = dialogue_bit.get_text()
+		customer_box.show()
 		
 func hide_dialogue():
 	choice_container.hide()
 	lucas_box.hide()
+	customer_box.hide()
 	
 func _on_choice_pressed(choice_bit : ChoiceDialogue):
 	is_in_choice = false

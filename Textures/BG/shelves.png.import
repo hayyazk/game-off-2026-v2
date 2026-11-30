@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8jls0yqumw1w"
-path="res://.godot/imported/intro.png-dbe199796520a24e6fcae693ab49fbcc.ctex"
+uid="uid://cvk3y646qym56"
+path="res://.godot/imported/shelves.png-1de7666b9d4fda4a35bd0e7eec61a3aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/CG/intro.png"
-dest_files=["res://.godot/imported/intro.png-dbe199796520a24e6fcae693ab49fbcc.ctex"]
+source_file="res://Textures/BG/shelves.png"
+dest_files=["res://.godot/imported/shelves.png-1de7666b9d4fda4a35bd0e7eec61a3aa.ctex"]
 
 [params]
 

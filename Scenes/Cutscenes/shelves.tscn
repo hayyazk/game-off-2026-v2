@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://7i0vyjqjtxnu"]
+
+[ext_resource type="Script" uid="uid://ubjmfm15g0gf" path="res://Scripts/Cutscenes/cutscene.gd" id="1_2020e"]
+[ext_resource type="Texture2D" uid="uid://cvk3y646qym56" path="res://Textures/BG/shelves.png" id="2_kcblw"]
+[ext_resource type="Texture2D" uid="uid://cjw3q68hs5fqq" path="res://Textures/OtherCharacters/mystery_booze.png" id="3_3qh0j"]
+[ext_resource type="Texture2D" uid="uid://xcev85btryhd" path="res://Textures/OtherCharacters/manager.png" id="3_i5wdm"]
+[ext_resource type="PackedScene" uid="uid://cfoct51n8tudh" path="res://Scenes/Cutscenes/cutscene_dialogue_ui.tscn" id="4_3qh0j"]
+
+[node name="Shelves" type="Node2D" unique_id=253496980]
+script = ExtResource("1_2020e")
+cutscene_name = "shelves"
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1992112234]
+position = Vector2(600, 337.5)
+texture = ExtResource("2_kcblw")
+
+[node name="MysteryBooze" type="Sprite2D" parent="." unique_id=1445276610]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(600, 300)
+texture = ExtResource("3_3qh0j")
+
+[node name="Manager" type="Sprite2D" parent="." unique_id=1388034513]
+position = Vector2(600, 1000)
+texture = ExtResource("3_i5wdm")
+
+[node name="Blalckout" type="ColorRect" parent="." unique_id=658869314]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1200.0
+offset_bottom = 675.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CutsceneDialogueUI" parent="." unique_id=1358807018 instance=ExtResource("4_3qh0j")]

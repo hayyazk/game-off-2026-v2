@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqipbe2a1uode" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://umxm6vpn07pw" path="res://Scenes/main_menu.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://ca7qj5ncbar0f" path="res://Scenes/pause_menu.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node2D" unique_id=1595790890]
 script = ExtResource("1_bo1nx")
@@ -15,3 +16,10 @@ offset_right = 1200.0
 offset_bottom = 675.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1324394752]
+layer = 5
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1009899872 instance=ExtResource("3_8gbba")]
+visible = false
+z_index = 100
