@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cfoct51n8tudh"]
+
+[ext_resource type="PackedScene" uid="uid://dv5rcvvxf7r5t" path="res://Scenes/Dialogue/lucas_box.tscn" id="1_mttlc"]
+[ext_resource type="Script" uid="uid://k7oubxaeyuve" path="res://Scripts/Cutscenes/cutscene_dialogue_ui.gd" id="1_oiqds"]
+
+[node name="CutsceneDialogueUI" type="CanvasLayer" unique_id=1358807018]
+script = ExtResource("1_oiqds")
+
+[node name="LucasBox" parent="." unique_id=2039936529 instance=ExtResource("1_mttlc")]

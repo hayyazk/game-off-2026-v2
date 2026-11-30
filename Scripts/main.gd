@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var transition = $Transition
+@onready var main_menu = $MainMenu
 
 var resto_stage_scene = preload("uid://t2slgguumjgc")
 var order_stage_scene = preload("uid://c0jnega14lety")
@@ -9,7 +10,13 @@ var order_results : Array = []
 var lucy_convos : int = 0
 
 func _ready():
+	main_menu.start_pressed.connect(_on_start_game_pressed)
 	transition.modulate.a = 1.0
+	await do_transition(0.0)
+
+func _on_start_game_pressed():
+	transition.modulate.a = 1.0
+	main_menu.hide()
 	var inst = resto_stage_scene.instantiate()
 	add_child(inst)
 	move_child(inst, 0)

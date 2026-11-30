@@ -26,11 +26,13 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://Dialogue/": "blue",
+"res://Scenes/Cutscenes/": "gray",
 "res://Scenes/Dialogue/": "blue",
 "res://Scenes/Lucy/": "red",
 "res://Scenes/OrderStage/": "orange",
 "res://Scenes/RestoStage/": "yellow",
 "res://Scenes/Tablet/": "purple",
+"res://Scripts/Cutscenes/": "gray",
 "res://Scripts/Dialogue/": "blue",
 "res://Scripts/Lucy/": "red",
 "res://Scripts/OrderStage/": "orange",

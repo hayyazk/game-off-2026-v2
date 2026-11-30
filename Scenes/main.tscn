@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://qifhh0q6g07m"]
 
 [ext_resource type="Script" uid="uid://dqipbe2a1uode" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://umxm6vpn07pw" path="res://Scenes/main_menu.tscn" id="2_bo1nx"]
 
 [node name="Main" type="Node2D" unique_id=1595790890]
 script = ExtResource("1_bo1nx")
+
+[node name="MainMenu" parent="." unique_id=1295756389 instance=ExtResource("2_bo1nx")]
 
 [node name="Transition" type="ColorRect" parent="." unique_id=695235013]
 modulate = Color(1, 1, 1, 0)

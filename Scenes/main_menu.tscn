@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://umxm6vpn07pw"]
+
+[ext_resource type="Texture2D" uid="uid://8jls0yqumw1w" path="res://Textures/CG/intro.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://cxms0iaswbrhq" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="FontFile" uid="uid://c617ve04bw1g3" path="res://Resources/Fonts/Asimovian-Regular.ttf" id="2_1ehe0"]
+[ext_resource type="FontFile" uid="uid://c1mow2vas0l2y" path="res://Resources/Fonts/Basic-Regular.ttf" id="3_ce3w2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xlnwo"]
+line_spacing = -10.0
+font = ExtResource("2_1ehe0")
+font_size = 80
+font_color = Color(0.86082, 0.99999994, 0.97676545, 1)
+outline_size = 5
+shadow_size = 20
+shadow_color = Color(0.93333334, 0.10980392, 0.34901962, 0.2627451)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlnwo"]
+bg_color = Color(0.21624008, 0.21700254, 0.34591174, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.21568628, 0.21568628, 0.34509805, 0.79607844)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
+bg_color = Color(0.18263692, 0.19012061, 0.2759251, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.18431373, 0.1882353, 0.27450982, 0.79607844)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opfnp"]
+bg_color = Color(0.18263692, 0.19012061, 0.2759251, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.18431373, 0.1882353, 0.27450982, 0.79607844)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cp0ys"]
+bg_color = Color(0.18263692, 0.19012061, 0.2759251, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0.18431373, 0.1882353, 0.27450982, 0.79607844)
+shadow_size = 15
+
+[node name="MainMenu" type="Node2D" unique_id=1295756389]
+script = ExtResource("1_ce3w2")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1131502208]
+position = Vector2(600, 337.5)
+texture = ExtResource("1_28flt")
+
+[node name="Control" type="Control" parent="." unique_id=1229521719]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1724520723]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 78.0
+offset_right = 364.0
+offset_bottom = 289.0
+text = "Self
+Serving"
+label_settings = SubResource("LabelSettings_xlnwo")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=1557230156]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 404.0
+offset_right = 304.0
+offset_bottom = 455.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_outline_color = Color(0.8980392, 0.8980392, 0.8980392, 0.44705883)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_ce3w2")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_xlnwo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_n45e2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_cp0ys")
+text = "START"
