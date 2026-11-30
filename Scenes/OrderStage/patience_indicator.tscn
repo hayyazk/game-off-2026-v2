@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bjrgg1pcgmtce"]
 
 [ext_resource type="Script" uid="uid://bhagm0pm8v6un" path="res://Scripts/OrderStage/patience_indicator.gd" id="1_ch2uc"]
-[ext_resource type="Texture2D" uid="uid://ceq0u88cwjvm3" path="res://icon.svg" id="1_ntccq"]
 [ext_resource type="LabelSettings" uid="uid://c38cpmjckl3hy" path="res://Resources/LabelSettings/lucas_dialogue.tres" id="2_ch2uc"]
+[ext_resource type="Texture2D" uid="uid://d1wt3osx6hueb" path="res://Textures/patience_high.png" id="2_lc7dq"]
+[ext_resource type="Texture2D" uid="uid://blbm1u5ccvtp2" path="res://Textures/patience_mid.png" id="3_6cnur"]
+[ext_resource type="Texture2D" uid="uid://d0m0k6x1hdny4" path="res://Textures/patience_low.png" id="4_l25ho"]
 
 [node name="PatienceIndicator" type="Control" unique_id=2109752638]
 layout_mode = 3
@@ -11,15 +13,17 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("1_ch2uc")
+high_patience_texture = ExtResource("2_lc7dq")
+mid_patience_texture = ExtResource("3_6cnur")
+low_patience_texture = ExtResource("4_l25ho")
 
-[node name="PatienceTexture" type="TextureRect" parent="." unique_id=1056301434]
+[node name="PatienceTexture" type="TextureRect" parent="." unique_id=196109188]
 layout_mode = 0
 offset_left = 1088.0
-offset_top = 32.0
-offset_right = 1216.0
-offset_bottom = 160.0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_ntccq")
+offset_top = 24.0
+offset_right = 1165.0
+offset_bottom = 101.0
+texture = ExtResource("2_lc7dq")
 
 [node name="PatienceLabel" type="Label" parent="." unique_id=1632139064]
 layout_mode = 0

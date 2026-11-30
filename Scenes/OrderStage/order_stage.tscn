@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://bpo3ex2pkdnls" path="res://Scenes/Dialogue/choice_box.tscn" id="8_f6ado"]
 [ext_resource type="PackedScene" uid="uid://bjrgg1pcgmtce" path="res://Scenes/OrderStage/patience_indicator.tscn" id="8_uk1yc"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_03476"]
+bg_color = Color(0, 0, 0, 0.5411765)
+
 [node name="OrderStage" type="Node2D" unique_id=416478241]
 script = ExtResource("1_e8v7b")
 
@@ -43,11 +46,12 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -102.5
-offset_top = -32.0
+offset_top = -51.0
 offset_right = 102.5
-offset_bottom = -11.0
+offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_03476")
 text = "Press [X] to Toggle Tablet"
 label_settings = ExtResource("7_lvcwn")
 
@@ -74,8 +78,8 @@ horizontal_alignment = 1
 
 [node name="ChoiceBox" parent="." unique_id=1327581552 instance=ExtResource("8_f6ado")]
 offset_left = 488.0
-offset_top = 416.0
+offset_top = 387.0
 offset_right = 719.0
-offset_bottom = 457.0
+offset_bottom = 428.0
 text = "Are you ready to order?"
 script = null

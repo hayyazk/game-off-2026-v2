@@ -29,7 +29,7 @@ func get_pos_ids() -> Array:
 
 func highlight_customer(n : int):
 	for i in range(current_n):
-		var cust = cust_n_mapping[current_n]["scene"].get_child(i)
+		var cust = cust_n_mapping[current_n]["scene"].get_child(i+1)
 		if i == n:
 			cust.z_index = 1
 		else:
