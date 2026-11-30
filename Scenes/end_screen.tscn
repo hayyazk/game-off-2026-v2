@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://du8n343jscp23"]
+
+[ext_resource type="FontFile" uid="uid://c617ve04bw1g3" path="res://Resources/Fonts/Asimovian-Regular.ttf" id="1_1gwaw"]
+[ext_resource type="Script" uid="uid://dys2qe5wddhal" path="res://Scripts/end_screen.gd" id="1_em7vc"]
+[ext_resource type="FontFile" uid="uid://blmyx8g3pf2t0" path="res://Resources/Fonts/EncodeSansExpanded-Bold.ttf" id="2_bhpww"]
+[ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="3_fi2y0"]
+[ext_resource type="StyleBox" uid="uid://bxq7g8xvr77g1" path="res://Resources/Buttons/tablet_button_normal.tres" id="4_em7vc"]
+[ext_resource type="StyleBox" uid="uid://p8tjlsclv0s5" path="res://Resources/Buttons/tablet_button_hoverpressed.tres" id="5_4suit"]
+[ext_resource type="StyleBox" uid="uid://cmk02l1r30nht" path="res://Resources/Buttons/tablet_button_disabled.tres" id="6_wqrt5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gdxnu"]
+content_margin_left = 20.0
+content_margin_top = 40.0
+content_margin_right = 20.0
+bg_color = Color(0.13277659, 0.16012067, 0.17262352, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8yanq"]
+content_margin_left = 20.0
+content_margin_top = 40.0
+content_margin_right = 20.0
+bg_color = Color(0.9109055, 0.932389, 0.9243277, 1)
+shadow_color = Color(0.29089984, 0.9876632, 0.8734372, 0.3019608)
+shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_fi2y0"]
+line_spacing = 0.0
+font = ExtResource("1_1gwaw")
+font_size = 40
+font_color = Color(0.11764706, 0.46666667, 0.5294118, 1)
+shadow_size = 5
+shadow_color = Color(0.49019608, 0.972549, 0.9647059, 0.4509804)
+
+[sub_resource type="LabelSettings" id="LabelSettings_em7vc"]
+font = ExtResource("2_bhpww")
+font_size = 24
+font_color = Color(0.22332492, 0.32827237, 0.5961676, 1)
+
+[node name="EndScreen" type="Node2D" unique_id=1814415273]
+script = ExtResource("1_em7vc")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=325909433]
+offset_right = 600.0
+offset_bottom = 675.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gdxnu")
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer" unique_id=376237620]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8yanq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/PanelContainer" unique_id=283937113]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=1614826592]
+layout_mode = 2
+text = "Results"
+label_settings = SubResource("LabelSettings_fi2y0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=1557140948]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=468237164]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Base salary"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="Label2" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=724322272]
+layout_mode = 2
+text = "6.000.000"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=1108974204]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=492185954]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mistakes"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="Mistakes" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=2104812972]
+layout_mode = 2
+text = "- 2 x 50.000"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=54584570]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer3" unique_id=1673923241]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tips"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="Tips" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer3" unique_id=577951494]
+layout_mode = 2
+text = "120.000"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=492300731]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 2
+color = Color(0.22352941, 0.32941177, 0.59607846, 1)
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=515616659]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer4" unique_id=920201814]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Total"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="Total" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer4" unique_id=395934307]
+layout_mode = 2
+text = "6.020.000"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=1703431520]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer5" unique_id=1414534560]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Total"
+label_settings = SubResource("LabelSettings_em7vc")
+
+[node name="Button" type="Button" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=518054721]
+custom_minimum_size = Vector2(0, 40)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_fi2y0")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("4_em7vc")
+theme_override_styles/pressed = ExtResource("5_4suit")
+theme_override_styles/hover = ExtResource("5_4suit")
+theme_override_styles/hover_pressed = ExtResource("5_4suit")
+theme_override_styles/disabled = ExtResource("6_wqrt5")
+text = "Back to Main Menu"

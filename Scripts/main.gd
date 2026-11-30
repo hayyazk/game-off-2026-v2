@@ -9,6 +9,7 @@ var shelves_cutscene = preload("uid://7i0vyjqjtxnu")
 
 var resto_stage_scene = preload("uid://t2slgguumjgc")
 var order_stage_scene = preload("uid://c0jnega14lety")
+var end_screen = preload("uid://du8n343jscp23")
 
 var order_results : Array = []
 var lucy_convos : int = 0
@@ -19,6 +20,8 @@ func _ready():
 	await do_transition(0.0)
 
 func _on_start_game_pressed():
+	order_results.clear()
+	lucy_convos = 0
 	main_menu.hide()
 	var inst = intro_cutscene.instantiate()
 	add_child(inst)
@@ -75,9 +78,22 @@ func _on_sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correc
 	})
 	print(order_results)
 	lucy_convos = lucy_convo
-	var inst = resto_stage_scene.instantiate()
-	add_child(inst)
-	inst.start_order_stage.connect(_on_start_order_stage)
+	
+	if len(order_results) < 1:
+		var inst = resto_stage_scene.instantiate()
+		add_child(inst)
+		inst.start_order_stage.connect(_on_start_order_stage)
+		await do_transition(0.0)
+	elif len(order_results) == 1:
+		var inst = end_screen.instantiate()
+		add_child(inst)
+		inst.back_to_menu.connect(_on_back_to_menu)
+		inst.calculate_results(order_results)
+		await do_transition(0.0)
+
+func _on_back_to_menu():
+	transition.modulate.a = 1.0
+	main_menu.show()
 	await do_transition(0.0)
 
 func do_transition(target_value : float):

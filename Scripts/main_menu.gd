@@ -14,5 +14,6 @@ func transition():
 	tween.tween_property(ui_elements, "position:x", 20, 0.2)
 	tween.tween_property(ui_elements, "position:x", -500, 0.5)
 	await tween.finished
-	
+	start_button.disabled = false
 	start_pressed.emit()
+	ui_elements.position.x = 0

@@ -35,7 +35,7 @@ func _on_order_sent(table_num : int, order : Dictionary[String, int]):
 	await get_tree().create_timer(0.2).timeout
 	sent_to_kitchen.emit(
 		current_lucy_convo,
-		patience_indicator.patience_value,
+		patience_indicator.patience_value + 1.0,
 		current_order,
 		order,
 		table_number,
