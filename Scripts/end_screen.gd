@@ -19,8 +19,9 @@ func calculate_results(order_results):
 	var base : int = 6000000
 	var t : int = 0
 	for result in order_results:
-		t += calculate_tips(result["patience"])
-		m += calculate_mistakes(result)
+		var current_m = calculate_mistakes(result)
+		m += current_m
+		t += calculate_tips(result["patience"], current_m)
 	
 	var tot : int = base + t - (m * 50000)
 	
@@ -28,11 +29,13 @@ func calculate_results(order_results):
 	tips.text = str(t)
 	total.text = str(tot)
 
-func calculate_tips(patience : float) -> int:
+func calculate_tips(patience : float, m : int) -> int:
+	if m > 0:
+		return 0
 	if patience >= 75:
-		return 50000
+		return 40000
 	elif patience < 75 and patience >= 45:
-		return 20000
+		return 10000
 	else:
 		return 0
 
