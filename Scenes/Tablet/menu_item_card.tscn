@@ -8,11 +8,11 @@ custom_minimum_size = Vector2(150, 0)
 mouse_filter = 0
 script = ExtResource("1_cj1w6")
 
-[node name="TextureRect" type="ColorRect" parent="." unique_id=879299472]
-custom_minimum_size = Vector2(0, 150)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1136063286]
+custom_minimum_size = Vector2(150, 150)
+custom_maximum_size = Vector2(150, 150)
 layout_mode = 2
-mouse_filter = 1
-color = Color(0.86036915, 0.8603692, 0.8603692, 1)
+expand_mode = 2
 
 [node name="Label" type="Label" parent="." unique_id=338129672]
 custom_minimum_size = Vector2(150, 0)
