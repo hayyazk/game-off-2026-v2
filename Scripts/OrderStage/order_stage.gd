@@ -186,7 +186,26 @@ func continue_lucy_sequence():
 		lucy_dialogue_ui.hide_dialogue()
 		lucy_scene.end_lucy()
 		tablet.send_to_kitchen.disabled = false
-		dialogue_ui.show()
+		if current_lucy_convo < 4:
+			dialogue_ui.show()
+		else:
+			var order = {}
+			for order_list in current_order:
+				for o in order_list:
+					if order.has(o):
+						order[o] += 1
+					else:
+						order[o] = 1
+			sent_to_kitchen.emit(
+				focus_bar.value,
+				current_lucy_convo,
+				patience_indicator.patience_value + 1.0,
+				current_order,
+				order,
+				table_number,
+				table_number
+			)
+			queue_free()
 		#continue_sequence()
 
 func progress_lucy_sequence():
