@@ -7,6 +7,9 @@ signal back_to_menu
 @onready var total = $PanelContainer/PanelContainer/VBoxContainer/HBoxContainer4/Total
 @onready var back_button = $PanelContainer/PanelContainer/VBoxContainer/Button
 
+@onready var ending_cg = $Sprite2D
+@onready var ending_label = $Label
+
 func _ready():
 	back_button.pressed.connect(_on_back_to_menu_pressed)
 
@@ -56,3 +59,7 @@ func calculate_mistakes(result) -> int:
 		if result["sent_order"][order] != 0:
 			m += 1
 	return m
+
+func set_ending_info(id : int):
+	ending_cg.texture = load("res://Textures/BG/ending_%d.png" % id)
+	ending_label.text = "Ending %d/2" % id

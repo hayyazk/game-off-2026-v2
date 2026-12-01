@@ -89,6 +89,7 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 		add_child(inst)
 		inst.back_to_menu.connect(_on_back_to_menu)
 		inst.calculate_results(order_results)
+		inst.set_ending_info(2)
 		await do_transition(0.0)
 		return
 	
@@ -102,6 +103,7 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 		add_child(inst)
 		inst.back_to_menu.connect(_on_back_to_menu)
 		inst.calculate_results(order_results)
+		inst.set_ending_info(1)
 		await do_transition(0.0)
 
 func _on_back_to_menu():

@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://c617ve04bw1g3" path="res://Resources/Fonts/Asimovian-Regular.ttf" id="1_1gwaw"]
 [ext_resource type="Script" uid="uid://dys2qe5wddhal" path="res://Scripts/end_screen.gd" id="1_em7vc"]
+[ext_resource type="Texture2D" uid="uid://2fult13ywld5" path="res://Textures/BG/ending_1.png" id="2_4suit"]
 [ext_resource type="FontFile" uid="uid://blmyx8g3pf2t0" path="res://Resources/Fonts/EncodeSansExpanded-Bold.ttf" id="2_bhpww"]
 [ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="3_fi2y0"]
 [ext_resource type="StyleBox" uid="uid://bxq7g8xvr77g1" path="res://Resources/Buttons/tablet_button_normal.tres" id="4_em7vc"]
@@ -49,6 +50,10 @@ font_color = Color(0.10576149, 0.473952, 0.3065016, 1)
 
 [node name="EndScreen" type="Node2D" unique_id=1814415273]
 script = ExtResource("1_em7vc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1923512681]
+position = Vector2(900, 337.5)
+texture = ExtResource("2_4suit")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=325909433]
 offset_right = 600.0
@@ -152,3 +157,11 @@ theme_override_styles/hover = ExtResource("5_4suit")
 theme_override_styles/hover_pressed = ExtResource("5_4suit")
 theme_override_styles/disabled = ExtResource("6_wqrt5")
 text = "Back to Main Menu"
+
+[node name="Label" type="Label" parent="." unique_id=2035583889]
+offset_left = 204.5
+offset_top = 550.0
+offset_right = 395.5
+offset_bottom = 602.0
+text = "Ending 1/2"
+label_settings = SubResource("LabelSettings_fi2y0")
