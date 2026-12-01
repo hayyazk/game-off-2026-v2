@@ -9,6 +9,9 @@ signal order_sent(table_num : int, order : Dictionary[String, int])
 @onready var table_number = $Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/TableNumber/LineEdit
 @onready var send_to_kitchen = $Panel/Control/HBoxContainer/RightSidebar/VBoxContainer/Button
 @onready var warning_popup = $Panel/Control/WarningPopup
+@onready var audio_player = $AudioStreamPlayer2D
+@onready var secondary_audio_player = $AudioStreamPlayer2D2
+
 
 var menu_item_card = preload("uid://c8pceoqospdr3")
 var ordered_item = preload("uid://be8st5weivlp6")
@@ -58,6 +61,7 @@ func _instantiate_menu_items():
 			inst.item_card_pressed.connect(_add_order)
 
 func _add_order(item_name : String):
+	audio_player.play()
 	if ordered_items_tracker.has(item_name):
 		ordered_items_tracker[item_name] += 1
 		var idx : int = ordered_items_tracker.keys().find(item_name)
@@ -93,6 +97,7 @@ func _send_to_kitchen():
 	elif len(ordered_items_tracker) == 0:
 		show_popup(1)
 	else:
+		secondary_audio_player.play()
 		await show_popup(2)
 		order_sent.emit(int(table_number.text), ordered_items_tracker)
 		hide_tablet()
@@ -104,6 +109,8 @@ func show_popup(id : int):
 	var style_box = warning_popup.get_theme_stylebox("normal")
 	style_box.bg_color = Color(warning_texts[id]["color"])
 	warning_popup.add_theme_stylebox_override("normal", style_box)
+	
+	audio_player.play()
 	
 	var tween = create_tween()
 	tween.set_ease(Tween.EASE_OUT)

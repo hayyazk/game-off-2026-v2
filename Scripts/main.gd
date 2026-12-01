@@ -3,6 +3,7 @@ extends Node2D
 @onready var transition = $Transition
 @onready var main_menu = $MainMenu
 @onready var audio_player = $AudioStreamPlayer2D
+@onready var secondary_audio_player = $AudioStreamPlayer2D
 
 var intro_cutscene = preload("uid://dp0hlcrqkf2w5")
 var kitchen_cutscene = preload("uid://b20nmyvf2u5tj")
@@ -22,6 +23,8 @@ func _ready():
 	await do_transition(0.0)
 
 func _on_start_game_pressed():
+	audio_player.stream = load("res://Audio/intro_background.ogg")
+	audio_player.play()
 	order_results.clear()
 	lucy_convos = 0
 	current_focus_val = 100
@@ -94,6 +97,7 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 		audio_player.play()
 		var inst = end_screen.instantiate()
 		add_child(inst)
+		secondary_audio_player.play()
 		inst.back_to_menu.connect(_on_back_to_menu)
 		inst.calculate_results(order_results)
 		inst.set_ending_info(2)
@@ -108,6 +112,7 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 	elif len(order_results) == 7:
 		audio_player.stream = load("res://Audio/ending_background.ogg")
 		audio_player.play()
+		secondary_audio_player.play()
 		var inst = end_screen.instantiate()
 		add_child(inst)
 		inst.back_to_menu.connect(_on_back_to_menu)

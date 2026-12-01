@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://xcev85btryhd" path="res://Textures/OtherCharacters/manager.png" id="3_i5wdm"]
 [ext_resource type="PackedScene" uid="uid://cfoct51n8tudh" path="res://Scenes/Cutscenes/cutscene_dialogue_ui.tscn" id="4_3qh0j"]
 [ext_resource type="FontFile" uid="uid://mlmtysjgu1sl" path="res://Resources/Fonts/EncodeSansExpanded-Regular.ttf" id="6_i5wdm"]
+[ext_resource type="AudioStream" uid="uid://nqtw252ykvvb" path="res://Audio/booze_effect.wav" id="7_3qh0j"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3qh0j"]
 
@@ -48,3 +49,6 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_3qh0j")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_3qh0j")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3qh0j")
 text = "Skip >>"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=456679682]
+stream = ExtResource("7_3qh0j")
