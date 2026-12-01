@@ -79,6 +79,14 @@ func _on_sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correc
 	print(order_results)
 	lucy_convos = lucy_convo
 	
+	if lucy_convos == 4:
+		var inst = end_screen.instantiate()
+		add_child(inst)
+		inst.back_to_menu.connect(_on_back_to_menu)
+		inst.calculate_results(order_results)
+		await do_transition(0.0)
+		return
+	
 	if len(order_results) < 1:
 		var inst = resto_stage_scene.instantiate()
 		add_child(inst)

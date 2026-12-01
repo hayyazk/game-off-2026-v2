@@ -162,8 +162,10 @@ var lucy_sequence_done : bool = true
 func _on_with_lucy():
 	dialogue_ui.hide()
 	lucy_dialogue_ui.show()
+	start_lucy_sequence()
 
 func start_lucy_sequence():
+	print("hello", current_lucy_convo, current_lucy_convo_id)
 	lucy_sequence_done = false
 	lucy_dialogue_ui.get_dialogue(
 		current_lucy_convo,

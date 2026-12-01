@@ -37,6 +37,16 @@ font = ExtResource("2_bhpww")
 font_size = 24
 font_color = Color(0.22332492, 0.32827237, 0.5961676, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_4suit"]
+font = ExtResource("2_bhpww")
+font_size = 24
+font_color = Color(0.6209736, 0.110269226, 0.23645902, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wqrt5"]
+font = ExtResource("2_bhpww")
+font_size = 24
+font_color = Color(0.10576149, 0.473952, 0.3065016, 1)
+
 [node name="EndScreen" type="Node2D" unique_id=1814415273]
 script = ExtResource("1_em7vc")
 
@@ -84,7 +94,7 @@ label_settings = SubResource("LabelSettings_em7vc")
 [node name="Mistakes" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=2104812972]
 layout_mode = 2
 text = "- 2 x 50.000"
-label_settings = SubResource("LabelSettings_em7vc")
+label_settings = SubResource("LabelSettings_4suit")
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=54584570]
 layout_mode = 2
@@ -98,7 +108,7 @@ label_settings = SubResource("LabelSettings_em7vc")
 [node name="Tips" type="Label" parent="PanelContainer/PanelContainer/VBoxContainer/HBoxContainer3" unique_id=577951494]
 layout_mode = 2
 text = "120.000"
-label_settings = SubResource("LabelSettings_em7vc")
+label_settings = SubResource("LabelSettings_wqrt5")
 
 [node name="ColorRect" type="ColorRect" parent="PanelContainer/PanelContainer/VBoxContainer" unique_id=492300731]
 custom_minimum_size = Vector2(0, 8)
