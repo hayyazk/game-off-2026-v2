@@ -159,12 +159,17 @@ func get_current_order_item() -> String:
 var current_lucy_convo : int = 0
 var current_lucy_convo_id : int = 0
 var lucy_sequence_done : bool = true
+var has_seen_lucy : bool = false
 
 func _on_with_lucy():
-	tablet.send_to_kitchen.disabled = true
-	dialogue_ui.hide()
-	lucy_dialogue_ui.show()
-	start_lucy_sequence()
+	if has_seen_lucy:
+		lucy_scene.end_lucy()
+	else:
+		has_seen_lucy = true
+		tablet.send_to_kitchen.disabled = true
+		dialogue_ui.hide()
+		lucy_dialogue_ui.show()
+		start_lucy_sequence()
 
 func start_lucy_sequence():
 	print("hello", current_lucy_convo, current_lucy_convo_id)
