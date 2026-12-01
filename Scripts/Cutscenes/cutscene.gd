@@ -43,6 +43,8 @@ func continue_sequence():
 		elif cutscene_name == "shelves":
 			if current_bit_id == 4:
 				await show_mystery_booze()
+				get_parent().audio_player.stream = load("res://Audio/booze_background.ogg")
+				get_parent().audio_player.play()
 			elif current_bit_id == 13:
 				await hide_mystery_booze()
 				await start_blackout()

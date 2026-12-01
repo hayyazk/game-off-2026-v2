@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var transition = $Transition
 @onready var main_menu = $MainMenu
+@onready var audio_player = $AudioStreamPlayer2D
 
 var intro_cutscene = preload("uid://dp0hlcrqkf2w5")
 var kitchen_cutscene = preload("uid://b20nmyvf2u5tj")
@@ -34,6 +35,8 @@ func _on_start_game_pressed():
 func _on_cutscene_finished(cutscene_name : String):
 	if cutscene_name == "intro":
 		transition.modulate.a = 1.0
+		audio_player.stream = load("res://Audio/interior_background.ogg")
+		audio_player.play()
 		var inst = kitchen_cutscene.instantiate()
 		add_child(inst)
 		move_child(inst, 0)
@@ -52,6 +55,8 @@ func _on_cutscene_finished(cutscene_name : String):
 	
 	elif cutscene_name == "shelves":
 		transition.modulate.a = 1.0
+		audio_player.stream = load("res://Audio/booze_background.ogg")
+		audio_player.play()
 		var inst = resto_stage_scene.instantiate()
 		add_child(inst)
 		move_child(inst, 0)
@@ -85,6 +90,8 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 	current_focus_val = focus_val
 	
 	if lucy_convos == 4:
+		audio_player.stream = load("res://Audio/ending_background.ogg")
+		audio_player.play()
 		var inst = end_screen.instantiate()
 		add_child(inst)
 		inst.back_to_menu.connect(_on_back_to_menu)
@@ -99,6 +106,8 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 		inst.start_order_stage.connect(_on_start_order_stage)
 		await do_transition(0.0)
 	elif len(order_results) == 7:
+		audio_player.stream = load("res://Audio/ending_background.ogg")
+		audio_player.play()
 		var inst = end_screen.instantiate()
 		add_child(inst)
 		inst.back_to_menu.connect(_on_back_to_menu)
