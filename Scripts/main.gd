@@ -13,6 +13,7 @@ var end_screen = preload("uid://du8n343jscp23")
 
 var order_results : Array = []
 var lucy_convos : int = 0
+var current_focus_val : float = 100
 
 func _ready():
 	main_menu.start_pressed.connect(_on_start_game_pressed)
@@ -22,6 +23,7 @@ func _ready():
 func _on_start_game_pressed():
 	order_results.clear()
 	lucy_convos = 0
+	current_focus_val = 100
 	main_menu.hide()
 	var inst = intro_cutscene.instantiate()
 	add_child(inst)
@@ -63,11 +65,13 @@ func _on_start_order_stage(table_n : int, cust_n : int):
 	move_child(inst, 0)
 	inst.table_number = table_n
 	inst.current_lucy_convo = lucy_convos
+	inst.lucy_scene.set_lucy_sprite(lucy_convos)
+	inst.focus_bar.value = current_focus_val
 	inst.generate_orders(cust_n)
 	inst.sent_to_kitchen.connect(_on_sent_to_kitchen)
 	await do_transition(0.0)
 
-func _on_sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correct_table_n, sent_table_n):
+func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_order, correct_table_n, sent_table_n):
 	transition.modulate.a = 1.0
 	order_results.append({
 		"patience": patience,
@@ -78,6 +82,7 @@ func _on_sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correc
 	})
 	print(order_results)
 	lucy_convos = lucy_convo
+	current_focus_val = focus_val
 	
 	if lucy_convos == 4:
 		var inst = end_screen.instantiate()
@@ -87,12 +92,12 @@ func _on_sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correc
 		await do_transition(0.0)
 		return
 	
-	if len(order_results) < 1:
+	if len(order_results) < 7:
 		var inst = resto_stage_scene.instantiate()
 		add_child(inst)
 		inst.start_order_stage.connect(_on_start_order_stage)
 		await do_transition(0.0)
-	elif len(order_results) == 1:
+	elif len(order_results) == 7:
 		var inst = end_screen.instantiate()
 		add_child(inst)
 		inst.back_to_menu.connect(_on_back_to_menu)

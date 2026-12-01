@@ -19,7 +19,7 @@ texture = ExtResource("2_kcblw")
 
 [node name="MysteryBooze" type="Sprite2D" parent="." unique_id=1445276610]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(600, 300)
+position = Vector2(600, 280)
 texture = ExtResource("3_3qh0j")
 
 [node name="Manager" type="Sprite2D" parent="." unique_id=1388034513]

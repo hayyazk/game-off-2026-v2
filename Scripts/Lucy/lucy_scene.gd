@@ -10,6 +10,8 @@ var modulate_speed : float = 0.5
 
 var lucy_visible : bool = false
 
+var lucy_positions : Array = [Vector2(600, 352), Vector2(600, 390), Vector2(600, 349), Vector2(600, 303)]
+
 func _process(delta):
 	var holding_shift : bool = Input.is_action_pressed("Shift")
 	
@@ -44,3 +46,7 @@ func _get_modulate_speed(focus: float):
 func end_lucy():
 	focus_bar.is_frozen = false
 	patience_indicator.is_frozen = false
+
+func set_lucy_sprite(id: int):
+	lucy.texture = load("res://Textures/Lucy/lucy_%d.png" % id)
+	lucy.position = lucy_positions[id]

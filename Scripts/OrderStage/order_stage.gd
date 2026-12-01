@@ -1,6 +1,6 @@
 extends Node2D
 
-signal sent_to_kitchen(lucy_convo, patience, correct_order, sent_order, correct_table_n, sent_table_n)
+signal sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_order, correct_table_n, sent_table_n)
 
 @onready var dialogue_ui = $OrderDialogueUI
 @onready var tablet = $CanvasLayer/Tablet
@@ -34,6 +34,7 @@ func _ready():
 func _on_order_sent(table_num : int, order : Dictionary[String, int]):
 	await get_tree().create_timer(0.2).timeout
 	sent_to_kitchen.emit(
+		focus_bar.value,
 		current_lucy_convo,
 		patience_indicator.patience_value + 1.0,
 		current_order,
@@ -160,6 +161,7 @@ var current_lucy_convo_id : int = 0
 var lucy_sequence_done : bool = true
 
 func _on_with_lucy():
+	tablet.send_to_kitchen.disabled = true
 	dialogue_ui.hide()
 	lucy_dialogue_ui.show()
 	start_lucy_sequence()
@@ -183,6 +185,7 @@ func continue_lucy_sequence():
 	else:
 		lucy_dialogue_ui.hide_dialogue()
 		lucy_scene.end_lucy()
+		tablet.send_to_kitchen.disabled = false
 		dialogue_ui.show()
 		#continue_sequence()
 
