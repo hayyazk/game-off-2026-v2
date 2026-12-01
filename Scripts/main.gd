@@ -23,8 +23,6 @@ func _ready():
 	await do_transition(0.0)
 
 func _on_start_game_pressed():
-	audio_player.stream = load("res://Audio/intro_background.ogg")
-	audio_player.play()
 	order_results.clear()
 	lucy_convos = 0
 	current_focus_val = 100
@@ -62,6 +60,7 @@ func _on_cutscene_finished(cutscene_name : String):
 		audio_player.play()
 		var inst = resto_stage_scene.instantiate()
 		add_child(inst)
+		inst.set_time(len(order_results))
 		move_child(inst, 0)
 		inst.start_order_stage.connect(_on_start_order_stage)
 		await do_transition(0.0)
@@ -107,6 +106,7 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 	if len(order_results) < 7:
 		var inst = resto_stage_scene.instantiate()
 		add_child(inst)
+		inst.set_time(len(order_results))
 		inst.start_order_stage.connect(_on_start_order_stage)
 		await do_transition(0.0)
 	elif len(order_results) == 7:
@@ -121,6 +121,8 @@ func _on_sent_to_kitchen(focus_val, lucy_convo, patience, correct_order, sent_or
 		await do_transition(0.0)
 
 func _on_back_to_menu():
+	audio_player.stream = load("res://Audio/intro_background.ogg")
+	audio_player.play()
 	transition.modulate.a = 1.0
 	main_menu.show()
 	await do_transition(0.0)

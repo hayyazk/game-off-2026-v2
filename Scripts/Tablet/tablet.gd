@@ -12,7 +12,6 @@ signal order_sent(table_num : int, order : Dictionary[String, int])
 @onready var audio_player = $AudioStreamPlayer2D
 @onready var secondary_audio_player = $AudioStreamPlayer2D2
 
-
 var menu_item_card = preload("uid://c8pceoqospdr3")
 var ordered_item = preload("uid://be8st5weivlp6")
 

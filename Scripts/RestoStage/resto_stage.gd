@@ -4,6 +4,7 @@ signal start_order_stage(table_n : int, cust_n : int)
 
 @onready var tables = $Tables
 @onready var lucas = $RestoLucas
+@onready var time = $Time
 
 var chosen_table_n : int
 var chosen_cust_n : int
@@ -31,3 +32,11 @@ func spawn_customers():
 			if randf() < 0.2:
 				spawned = true
 				child.make_filled()
+
+func set_time(order_id : int):
+	var hour : int = order_id + 19
+	if hour < 24:
+		time.text = "%d:00" % hour
+	else:
+		hour = hour % 24
+		time.text = "0%d:00" % hour
