@@ -61,6 +61,7 @@ content_margin_bottom = 4.0
 content_margin_left = 10.0
 content_margin_top = 20.0
 content_margin_right = 10.0
+content_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8ugo"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -298,7 +299,7 @@ label_settings = ExtResource("2_rqyng")
 [node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection" unique_id=1528892656]
 layout_mode = 2
 theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/v_separation = 15
 
 [node name="MenuSection2" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1677489883]
 layout_mode = 2
@@ -312,7 +313,7 @@ label_settings = ExtResource("2_rqyng")
 [node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection2" unique_id=653130128]
 layout_mode = 2
 theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/v_separation = 15
 
 [node name="MenuSection3" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1755982885]
 layout_mode = 2
@@ -326,7 +327,7 @@ label_settings = ExtResource("2_rqyng")
 [node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection3" unique_id=150505940]
 layout_mode = 2
 theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/v_separation = 15
 
 [node name="MenuSection4" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=298042074]
 layout_mode = 2
@@ -340,7 +341,7 @@ label_settings = ExtResource("2_rqyng")
 [node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection4" unique_id=214932080]
 layout_mode = 2
 theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/v_separation = 15
 
 [node name="MenuSection5" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1744540252]
 layout_mode = 2
@@ -354,7 +355,7 @@ label_settings = ExtResource("2_rqyng")
 [node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection5" unique_id=1235625508]
 layout_mode = 2
 theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/v_separation = 15
 
 [node name="MenuSection6" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=1812175947]
 layout_mode = 2
@@ -368,7 +369,7 @@ label_settings = ExtResource("2_rqyng")
 [node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection6" unique_id=1891446431]
 layout_mode = 2
 theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/v_separation = 15
 
 [node name="MenuSection7" type="VBoxContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer" unique_id=344925503]
 layout_mode = 2
@@ -382,7 +383,7 @@ label_settings = ExtResource("2_rqyng")
 [node name="MenuSectionContainer" type="HFlowContainer" parent="Panel/Control/HBoxContainer/ScrollContainer/VBoxContainer/MenuSection7" unique_id=272592879]
 layout_mode = 2
 theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 20
+theme_override_constants/v_separation = 15
 
 [node name="RightSidebar" type="PanelContainer" parent="Panel/Control/HBoxContainer" unique_id=592222963]
 custom_minimum_size = Vector2(175, 0)
